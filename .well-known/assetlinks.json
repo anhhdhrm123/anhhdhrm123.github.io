@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.anhhdhrm123.lop2vuihoc",
+        "sha256_cert_fingerprints": ["79:5D:74:BD:3B:9D:E3:3B:C2:41:62:1A:5A:AC:DD:44:67:EA:18:EB:7B:EA:99:DB:72:50:3A:5C:36:7C:E0:36"]
+      }
+    }]
