@@ -1,4 +1,4 @@
-// ChamAnh.gs v1.0 — 22/12/2026 — chấm ảnh bài viết tay bằng Gemini cho app Hóa 9 Chuyên Vui Học
+// ChamAnh.gs v1.1 — 22/12/2026 — chấm ảnh bài viết tay bằng Gemini; mức suy nghĩ thấp để trả lời nhanh
 /**
  * Đặt trong một dự án Apps Script RIÊNG, không chung với mã lưu điểm.
  * 1. Cài đặt dự án → Thuộc tính tập lệnh → thêm GEMINI_KEY (khóa lấy ở aistudio.google.com/apikey).
@@ -53,12 +53,14 @@ function loiNhac_(de, ten, loiGiai) {
 
 function goi_(parts) {
   const key = PropertiesService.getScriptProperties().getProperty('GEMINI_KEY'); let loi = '';
-  for (const m of MODEL) for (let lan = 0; lan < 2; lan++) {
+  const t0 = Date.now();
+  for (let lan = 0; lan < 2; lan++) for (const m of MODEL) {
+    if (Date.now() - t0 > 150000) break;
     const r = UrlFetchApp.fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent', { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
-      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json' } }) });
-    const c = r.getResponseCode();
+      payload: JSON.stringify({ contents: [{ parts: parts }], generationConfig: { temperature: 0.1, responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } } }) });
+    const c = r.getResponseCode(); console.log(m + ' trả mã ' + c + ' sau ' + (Date.now() - t0) + ' ms');
     if (c === 200) { try { const d = JSON.parse(r.getContentText()), s = d.candidates[0].content.parts.map(function (x) { return x.thought ? '' : x.text || ''; }).join(''); return JSON.parse(s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1)); } catch (e) { loi = 'Gemini trả lời không đúng định dạng'; } }
-    else { loi = 'Gemini báo lỗi ' + c; if (c === 400 || c === 403) throw new Error(loi + ', kiểm tra lại GEMINI_KEY'); if (c === 404) break; Utilities.sleep(1500); }
+    else { loi = 'Gemini báo lỗi ' + c; if (c === 403) throw new Error(loi + ', kiểm tra lại GEMINI_KEY'); if (c !== 404) Utilities.sleep(1000); }
   }
   throw new Error(loi + ', thử lại sau ít phút');
 }
