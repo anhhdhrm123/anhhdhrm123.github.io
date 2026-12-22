@@ -1367,6 +1367,452 @@ n(HCl phản ứng) = 2 × 0,33 + 2 × 0,1 = 0,86 → m = 20,16 + 0,86 × 35,5 =
 ]
 });
 
+// ===== LỜI GIẢI ĐỢT 4 =====
+Object.assign(LOIGIAI, {
+'Hòa Bình':[
+['Câu I.1, I.2',`1. (1) S + O₂ → SO₂ (t°)
+(2) 2SO₂ + O₂ → 2SO₃ (V₂O₅, t°)
+(3) SO₃ + H₂O → H₂SO₄
+(4) H₂SO₄ + NaOH → NaHSO₄ + H₂O
+Chẳng hạn (5) 2NaHSO₄ + Na₂SO₃ → 2Na₂SO₄ + SO₂↑ + H₂O
+(6) H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl
+2. a) Al + 6HNO₃ → Al(NO₃)₃ + 3NO₂ + 3H₂O
+b) 6P + 5KClO₃ → 3P₂O₅ + 5KCl
+c) Hệ số lần lượt: M (5x − 2y); HNO₃ (6nx − 2ny); M(NO₃)ₙ (5x − 2y); NₓOᵧ n; H₂O (3nx − ny).`],
+['Câu I.3',`Trong cả ba trường hợp Ba tan dần, có khí không màu và kết tủa trắng; với (NH₄)₂CO₃ có thêm khí mùi khai.
+Ba + 2H₂O → Ba(OH)₂ + H₂↑
+Ba(OH)₂ + Na₂SO₄ → BaSO₄↓ + 2NaOH
+Ba(OH)₂ + Ca(HCO₃)₂ → BaCO₃↓ + CaCO₃↓ + 2H₂O
+Ba(OH)₂ + (NH₄)₂CO₃ → BaCO₃↓ + 2NH₃↑ + 2H₂O`],
+['Câu II.1',`a) Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O (đặc, t°)
+Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + H₂O
+b) Thu bằng cách đẩy không khí, để ngửa ống nghiệm vì SO₂ (M = 64) nặng hơn không khí. Không thu qua nước vì SO₂ tan nhiều trong nước.`],
+['Câu II.2',`T dẫn điện tốt nhất → T: Ag. Hỗn hợp tan hết trong nước dư là K và Al; X đẩy được Z ra khỏi muối → X: Al; Y: K (K phản ứng với nước trước).
+Z tan trong HCl và bị Al đẩy ra khỏi muối → Z: Fe (Cu không tan trong HCl, Mg không bị Al đẩy).
+2K + 2H₂O → 2KOH + H₂↑
+2Al + 2KOH + 2H₂O → 2KAlO₂ + 3H₂↑
+Chẳng hạn 2Al + 3FeSO₄ → Al₂(SO₄)₃ + 3Fe
+Fe + 2HCl → FeCl₂ + H₂↑`],
+['Câu III.1',`a) X: C₂H₄; Y: CH₄.
+(1) (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆ (acid, t°)
+(2) C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu)
+(3) C₂H₅OH → C₂H₄ + H₂O (H₂SO₄ đặc, t°)
+(4) C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)
+(5) CH₃COOH + NaOH → CH₃COONa + H₂O
+(6) CH₃COONa + NaOH → CH₄ + Na₂CO₃ (CaO, t°)
+b) Nước vôi trong vẩn đục: CO₂. Dung dịch bromine mất màu: C₂H₄. Còn lại là CH₄.
+CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O
+C₂H₄ + Br₂ → C₂H₄Br₂`],
+['Câu III.2',`A là Ca, B là C, D là O.
+A và D: CaO; A và B: CaC₂; B và D: CO₂; A, B và D: CaCO₃.
+CaO + H₂O → Ca(OH)₂
+CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑
+C₂H₂ + 2Br₂ → C₂H₂Br₄
+CO₂ + H₂O ⇌ H₂CO₃
+CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂`],
+['Câu IV.1',`Ba(OH)₂ 0,05 mol; BaCO₃ 0,04 mol.
+CO₂ thiếu: 0,04 mol → V = 0,896 L.
+Kết tủa tan một phần: CO₂ = 0,04 + 2 × 0,01 = 0,06 mol → V = 1,344 L.`],
+['Câu IV.2',`a) Y 0,07 mol, 2,59 g: 30a + 44b = 2,59 → NO 0,035; N₂O 0,035 mol.
+b) Electron: 3 × 0,035 + 8 × 0,035 = 0,385. 27x + 24y = 4,431; 3x + 2y = 0,385 → x = 0,021; y = 0,161.
+%Al = 12,8%; %Mg = 87,2%.
+c) HNO₃ phản ứng: 4 × 0,035 + 10 × 0,035 = 0,49; lấy dư 10%: 0,539 mol → V = 1,54 L.`],
+['Câu V.1',`Mỗi phần 16,6 g: acid 0,1 mol; alcohol 0,3 − 0,1 = 0,2 mol.
+0,2(14n + 18) + 0,1(14m + 46) = 16,6 → 2n + m = 6. Ba cặp đều thỏa mãn; ester 0,1 × 80% = 0,08 mol:
+n = 1; m = 4: CH₃OH, C₄H₉COOH; ester C₄H₉COOCH₃ 9,28 g.
+n = 2; m = 2: C₂H₅OH, C₂H₅COOH; ester C₂H₅COOC₂H₅ 8,16 g.
+n = 3; m = 0: C₃H₇OH, HCOOH; ester HCOOC₃H₇ 7,04 g.`],
+['Câu V.2',`HCl 1,2 mol. M a mol, R₂O b mol; ba chất tan MCl₂, RCl, HCl dư có số mol bằng nhau:
+a = 2b = 1,2 − 2a − 2b → mỗi chất 0,3 mol.
+0,3(M + 71 + R + 35,5 + 36,5) = 57 → M + R = 47 → M là Mg, R là Na; hoặc M là Ca, R là Li.
+Chẳng hạn Mg + 2HCl → MgCl₂ + H₂↑
+Chẳng hạn Na₂O + 2HCl → 2NaCl + H₂O`]
+],
+'Sơn La':[
+['Câu 1.1',`(1) Fe + 2HCl → FeCl₂ + H₂↑
+(2) 2FeCl₂ + Cl₂ → 2FeCl₃
+(3) FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl
+(4) 2Fe(OH)₃ → Fe₂O₃ + 3H₂O (t°)
+Chẳng hạn (5) Fe₂O₃ + 3CO → 2Fe + 3CO₂ (t°)`],
+['Câu 1.2',`Dùng dung dịch H₂SO₄ loãng: có khí là Na₂CO₃; có kết tủa trắng là Ba(NO₃)₂, BaCl₂; không hiện tượng là Na₂SO₄, NaNO₃.
+Dùng AgNO₃ cho hai mẫu chứa Ba: có kết tủa trắng là BaCl₂, còn lại Ba(NO₃)₂.
+Dùng BaCl₂ cho hai mẫu còn lại: có kết tủa trắng là Na₂SO₄, còn lại NaNO₃.
+Na₂CO₃ + H₂SO₄ → Na₂SO₄ + CO₂↑ + H₂O
+BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl
+Ba(NO₃)₂ + H₂SO₄ → BaSO₄↓ + 2HNO₃
+BaCl₂ + 2AgNO₃ → 2AgCl↓ + Ba(NO₃)₂
+Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl`],
+['Câu 2.1',`a) Calcium carbide tan, sủi bọt khí, dung dịch vẩn đục: CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑
+b) Bột đen tan dần, dung dịch màu xanh: CuO + 2CH₃COOH → (CH₃COO)₂Cu + H₂O
+c) Màu vàng lục của chlorine nhạt dần rồi mất: CH₄ + Cl₂ → CH₃Cl + HCl (ánh sáng)
+d) Có lớp bạc sáng bám vào ống nghiệm: C₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag↓ (dung dịch NH₃, t°)`],
+['Câu 2.2',`A: CH₃COOH (acetic acid); B: C₂H₅OH (ethanol); D cháy cho CO₂ nhiều hơn H₂O → D: C₂H₂ (acetylene); C: C₂H₄ (ethylene).
+2CH₃COOH + 2Na → 2CH₃COONa + H₂↑
+CH₃COOH + NaHCO₃ → CH₃COONa + CO₂↑ + H₂O
+2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑
+C₂H₄ + Br₂ → C₂H₄Br₂
+2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O (t°)`],
+['Câu 3.1',`a) X: NaCl; Y: Cl₂; Z: H₂; T: NaOH; A: HCl.
+2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ (điện phân có màng ngăn)
+Cl₂ + 2NaOH → NaCl + NaClO + H₂O
+H₂ + Cl₂ → 2HCl (t°)
+b) NaClO có tính oxi hóa mạnh, phá hủy chất màu.
+c) MnO₂ + 4HCl → MnCl₂ + Cl₂↑ + 2H₂O (đặc, t°)
+d) NaOH thủy phân chất béo tạo muối của acid béo, là thành phần chính của xà phòng.
+e) H₂ là khí nhẹ nhất. Lưu ý H₂ dễ cháy nổ nên hiện nay thường thay bằng helium.`],
+['Câu 3.2',`a) A: Na₂SO₃ (rắn); B: dung dịch H₂SO₄; C: dung dịch NaOH (kiềm).
+Na₂SO₃ + H₂SO₄ → Na₂SO₄ + SO₂↑ + H₂O
+b) Giữ SO₂ dư, không cho khí độc thoát ra ngoài.
+c) Dung dịch bromine mất màu: SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr
+Nước vôi trong dư có kết tủa trắng: SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O
+d) Dùng P₂O₅ vì hút nước mà không phản ứng với SO₂; CaO, KOH đều phản ứng với SO₂.`],
+['Câu 4.1',`a) CH₃COOH a, C₂H₅COOH b: 2a + 3b = 0,45; 2a + 3,5b = 0,475 → a = 0,15; b = 0,05. m = 9 + 3,7 = 12,7 g.
+b) Acid dư 0,045 → đã phản ứng 0,155 mol. 88x + 102y = 14,13; x + y = 0,155 → x = 0,12; y = 0,035.
+H với CH₃COOH: 0,12 : 0,15 = 80%; với C₂H₅COOH: 0,035 : 0,05 = 70%.`],
+['Câu 4.2',`Chất phản ứng với Br₂: 0,15 mol nặng 6,3 g → M = 42: C₃H₆.
+Khí thoát ra 0,2 mol là alkane. Ca(OH)₂ 0,5; CaCO₃ 0,4 mol → CO₂ là 0,4 hoặc 0,6 mol → C₂H₆ hoặc C₃H₈.`],
+['Câu 5.1',`CO₂ 0,1; NaOH 0,05; Na₂CO₃ 0,15. X: tổng C 0,25; Na 0,35 → CO₃ 0,1; HCO₃ 0,15 mol.
+Kết tủa BaCO₃ 0,22 mol. OH⁻ 0,2a mol chuyển HCO₃ thành CO₃: 0,1 + 0,2a = 0,22 → a = 0,6.
+Kiểm tra: Ba 0,2 + 0,06 = 0,26 > 0,22, phù hợp.`],
+['Câu 5.2',`a) O trong Fe₃O₄: (6,32 − 5,04) : 16 = 0,08 → Fe₃O₄ 0,02 mol (4,64 g); Cu và M nặng 1,68 g.
+H₂ 0,09 mol: Fe 0,06 cho 0,06 mol, M cho 0,03 mol → electron của M: 0,06.
+SO₂ 0,055: 2n(Cu) + 0,02 + 0,06 = 0,11 → Cu 0,015 (0,96 g) → M 0,72 g ứng với 0,06 mol electron → M = 12n: Mg (0,03 mol).
+b) Fe₃O₄ cần 0,08 mol H₂SO₄, tạo Fe hóa trị III 0,04 mol; Cu tan hết dùng 0,03 mol, còn 0,01 mol.
+Mg 0,03 mol: nếu tất cả phản ứng với acid thì cần 0,03 mol H₂SO₄ → V = 110 mL. Nếu Mg khử hết 0,01 mol Fe hóa trị III còn lại (0,005 mol Mg) thì cần 0,025 mol → V = 105 mL.
+105 ≤ V ≤ 110.`]
+],
+'Lạng Sơn':[
+['Câu 1',`1. A. 2. a) Đúng; b) Sai (khí biogas chủ yếu là CH₄). 3. C. 4. (C₆H₁₀O₅)ₙ. 5. V = 2,24 L.`],
+['Câu 2.1',`X: C₂H₄; Y: C₂H₅OH; Z: CH₃COOH; T: C₆H₁₂O₆ (glucose).
+C₂H₄ + H₂O → C₂H₅OH (acid, t°)
+C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O (t°)
+CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + CO₂↑ + H₂O
+C₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag↓ (dung dịch NH₃, t°)`],
+['Câu 2.2',`a. nCH₂=CH₂ → (–CH₂–CH₂–)ₙ (xúc tác, t°, p)
+nCH₂=CH–CH₃ → (–CH₂–CH(CH₃)–)ₙ (xúc tác, t°, p)
+b. Khối lượng một mắt xích: 4200 : 150 = 28 → –CH₂–CH₂–. X là polyethylene (PE).`],
+['Câu 3.1',`X: Mg(OH)₂; Y: Fe(OH)₃; Z: CaCO₃; T: CO (theo sơ đồ, chất tạo từ Fe(OH)₂ là Y; bản đề in nhầm thành X).
+Mg(NO₃)₂ + 2NaOH → Mg(OH)₂↓ + 2NaNO₃
+4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃
+Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O
+CO₂ + C → 2CO (t°)
+Nung A được B: MgO, Fe₂O₃, CaO:
+Mg(OH)₂ → MgO + H₂O (t°)
+2Fe(OH)₃ → Fe₂O₃ + 3H₂O (t°)
+CaCO₃ → CaO + CO₂ (t°)
+CO chỉ khử Fe₂O₃, D: MgO, CaO, Fe:
+Fe₂O₃ + 3CO → 2Fe + 3CO₂ (t°)`],
+['Câu 3.2',`a. Thí nghiệm 1 và 2: dạng bột có diện tích tiếp xúc lớn hơn nên nhanh hơn. 2 và 3: tăng nhiệt độ. 3 và 4: tăng nồng độ acid.
+b. Nung đá vôi: tăng nhiệt độ. Nghiền nguyên liệu: tăng diện tích tiếp xúc.`],
+['Câu 4',`Đồ thị: khí thoát ra từ a đến 1,6a mol HCl → tổng số mol C trong Y là 0,6a, nhỏ hơn a → Y có NaOH dư 0,4a và Na₂CO₃ 0,6a; Ba đã kết tủa hết.
+n(Ba) = 11,82 : 197 = 0,06. Na x, O z: 23x + 16z = 15,42 − 8,22 = 7,2; x + 0,12 = 2z + 0,15 → x = 0,24; z = 0,105.
+Na: 1,6a = 0,24 → a = 0,15.
+n(CO₂) = 0,06 + 0,6 × 0,15 = 0,15 mol → V = 3,36 L.`],
+['Câu 5.1',`a. CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (H₂SO₄ đặc, t°)
+b. Nước lạnh làm lạnh, ngưng tụ hơi ethyl acetate thành chất lỏng.
+Thêm nước vào ống B: chất lỏng tách thành hai lớp, ester nhẹ hơn và không tan nên nổi lên trên.`],
+['Câu 5.2',`a. Chất béo chứa cả hai gốc C₁₇H₃₅COO và C₁₇H₃₃COO, có 4 cấu tạo: hai gốc stearic và một gốc oleic (gốc oleic ở giữa hoặc ở ngoài); một gốc stearic và hai gốc oleic (gốc stearic ở giữa hoặc ở ngoài).
+b. (C₁₅H₃₁COO)₃C₃H₅ + 3NaOH → 3C₁₅H₃₁COONa + C₃H₅(OH)₃ (t°)
+201,5 : 806 = 0,25 kmol → muối: 0,75 × 278 × 80% = 166,8 kg → xà phòng: 166,8 : 60% = 278 kg.`],
+['Câu 6',`1. NaOH 0,6 mol. pH = 13 → nồng độ OH⁻ 0,1 M → thể tích 6 L. Nước cần thêm: 6 − 0,1 = 5,9 L.
+2. Chậu (1): Ca(OH)₂ làm đất có tính kiềm, hoa màu hồng. Chậu (2): đất có tính acid, hoa màu xanh.`],
+['Câu 7',`a. Đun nóng, nước cứng tạm thời mất tính cứng; nước cứng toàn phần chỉ giảm, còn tính cứng vĩnh cửu.
+Ca(HCO₃)₂ → CaCO₃↓ + CO₂↑ + H₂O (t°)
+Mg(HCO₃)₂ → MgCO₃↓ + CO₂↑ + H₂O (t°)
+b. Ca(HCO₃)₂ + 2HCl → CaCl₂ + 2CO₂↑ + 2H₂O
+HCl 0,0005 mol → Ca(HCO₃)₂ 0,00025 mol ứng với 25 mg CaCO₃ trong 0,1 L → 250 mg/L.`]
+],
+'Tuyên Quang':[
+['Câu 1.1',`a) CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O
+b) SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O
+c) Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O
+d) CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + CO₂↑ + H₂O`],
+['Câu 1.2',`Nhỏ H₂SO₄ loãng: vừa có khí vừa có kết tủa trắng là Ba(HCO₃)₂; chỉ có khí là Na₂CO₃; không hiện tượng là NaCl, Na₂SO₄.
+Dùng Ba(HCO₃)₂ vừa nhận ra cho hai mẫu còn lại: có kết tủa trắng là Na₂SO₄, còn lại NaCl.
+Ba(HCO₃)₂ + H₂SO₄ → BaSO₄↓ + 2CO₂↑ + 2H₂O
+Na₂CO₃ + H₂SO₄ → Na₂SO₄ + CO₂↑ + H₂O
+Ba(HCO₃)₂ + Na₂SO₄ → BaSO₄↓ + 2NaHCO₃`],
+['Câu 2.1',`Kết tủa với AgNO₃ là AgCl → T là muối chloride; kết tủa cuối không tan trong acid là BaSO₄ → T: BaCl₂.
+BaCl₂ + 2AgNO₃ → 2AgCl↓ + Ba(NO₃)₂
+BaCl₂ + Na₂CO₃ → BaCO₃↓ + 2NaCl
+BaCO₃ + H₂SO₄ → BaSO₄↓ + CO₂↑ + H₂O`],
+['Câu 2.2',`Cl₂ 1,3 mol; 27x + 56y + 64z = 47,6; 1,5x + 1,5y + z = 1,3; (1,5x + y) : (x + y + z) = 0,4 : 0,5
+→ x = 0,4 (Al); y = 0,2 (Fe); z = 0,4 (Cu).
+Al 22,69%; Fe 23,53%; Cu 53,78%.`],
+['Câu 3.1',`a) CO₂ + Ba(OH)₂ → BaCO₃↓ + H₂O
+2CO₂ + Ba(OH)₂ → Ba(HCO₃)₂
+Ba(HCO₃)₂ → BaCO₃↓ + CO₂↑ + H₂O (t°)
+CO₂ lần hai: 0,05 + 2 × 0,05 = 0,15 mol; tổng muối carbonate: 0,15 + 0,15 = 0,3 mol.
+1 mol carbonate thành chloride tăng 11 g → m = 38,15 − 3,3 = 34,85 g.
+b) Tỉ lệ 3,425 = 137 : 40 → Ba và Ca. a + b = 0,3; 197a + 100b = 34,85 → a = 0,05; b = 0,25.
+BaCO₃ 9,85 g; CaCO₃ 25 g.`],
+['Câu 3.2',`a) CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O. Chất X: H₂SO₄ đặc, dùng làm khô khí CO₂.
+b) Không đồng ý. H₂SO₄ tạo CaSO₄ ít tan, bám kín bề mặt đá vôi nên phản ứng nhanh chóng dừng lại, khó thu được khí.`],
+['Câu 4.1',`B tác dụng cả Na và NaOH → acid; A chỉ tác dụng Na → alcohol; C là ester của A và B.
+A: CH₃–CH₂–OH; B: CH₂=CH–COOH; C: CH₂=CH–COO–C₂H₅.`],
+['Câu 4.2',`b) x + 1 + y/4 = 1,5(x + y/4) → 4x + y = 8 → x = 1; y = 4. X: CH₄; Y: C₂H₄.
+a) CH₄ + 2O₂ → CO₂ + 2H₂O (t°)
+C₂H₄ + 3O₂ → 2CO₂ + 2H₂O (t°)`],
+['Câu 5.1',`(1) CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑
+(2) C₂H₂ + H₂ → C₂H₄ (Pd/PbCO₃, t°)
+(3) C₂H₄ + H₂O → C₂H₅OH (acid, t°)
+(4) C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)`],
+['Câu 5.2',`O₂ phản ứng: 0,7125 : 1,25 = 0,57; CO₂ 0,455 mol; m(H₂O) = 10,42 + 18,24 − 20,02 = 8,64 g = 0,48 mol.
+Alcohol a, hai acid b: a − b = 0,48 − 0,455 = 0,025; O: a + 2b = 0,91 + 0,48 − 1,14 = 0,25 → a = 0,1; b = 0,075.
+C: 0,1m + 0,075C = 0,455. m = 2 → C trung bình của acid 3,4 → C₃H₄O₂ 0,045 và C₄H₆O₂ 0,03 mol. (m = 1 cho A ít hơn B, loại.)
+C₂H₅OH 4,6 g; A: C₂H₃COOH 3,24 g; B: C₃H₅COOH 2,58 g.`]
+],
+'Quảng Bình':[
+['Câu 1',`a. SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr
+b. Fe₃O₄ + 4H₂SO₄ → FeSO₄ + Fe₂(SO₄)₃ + 4H₂O
+c. 2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑
+d. 2KMnO₄ → K₂MnO₄ + MnO₂ + O₂ (t°)
+e. C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)
+f. (C₁₇H₃₅COO)₃C₃H₅ + 3NaOH → 3C₁₇H₃₅COONa + C₃H₅(OH)₃ (t°)
+g. (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆ (acid, t°)
+h. nCH₂=CHCl → (–CH₂–CHCl–)ₙ (xúc tác, t°, p)`],
+['Câu 2.1, 2.2',`1. 4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂ (t°; O₂ lấy từ điện phân nước hoặc không khí)
+2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ (điện phân có màng ngăn)
+H₂ + Cl₂ → 2HCl (t°)
+Fe₂O₃ + 3H₂ → 2Fe + 3H₂O (t°)
+Fe + 2HCl → FeCl₂ + H₂↑
+2. Fe₃O₄ + 8HCl → FeCl₂ + 2FeCl₃ + 4H₂O
+Cu + 2FeCl₃ → CuCl₂ + 2FeCl₂
+Các chất vừa đủ, X chứa FeCl₂ 3a mol và CuCl₂ a mol.`],
+['Câu 2.3',`a. Bình (1) giữ khí HCl lẫn theo; bình (2) hút hơi nước làm khô khí; bông tẩm NaOH giữ Cl₂ dư, không cho khí độc thoát ra.
+b. MnO₂ + 4HCl → MnCl₂ + Cl₂↑ + 2H₂O (đặc, t°)
+Cl₂ + 2NaOH → NaCl + NaClO + H₂O
+c. Không thay được: CaO hút nước thành Ca(OH)₂, chất này phản ứng với Cl₂ làm mất khí cần thu.`],
+['Câu 3.1',`a. Dung dịch bromine nhạt dần rồi mất màu: C₂H₄ + Br₂ → C₂H₄Br₂
+b. Đá vôi tan dần, sủi bọt khí: CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + CO₂↑ + H₂O
+c. Có lớp chất lỏng mùi thơm nổi lên trên: CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (H₂SO₄ đặc, t°)
+d. Có lớp bạc sáng bám vào ống nghiệm:
+C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆ (acid, t°)
+H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O
+C₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag↓ (dung dịch NH₃, t°)`],
+['Câu 3.2',`M = 46: C₂H₆O hoặc CH₂O₂.
+X: HCOOH; Y: CH₃–CH₂–OH; Z: CH₃–O–CH₃.
+HCOOH + NaOH → HCOONa + H₂O
+2HCOOH + 2Na → 2HCOONa + H₂↑
+2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂↑`],
+['Câu 4.1',`Bản đề thiếu câu hỏi; hiểu là tìm công thức muối. CO₂ 0,1 mol.
+Muối MCO₃: M + 60 = 84 → M = 24: Mg, muối MgCO₃ (muối của kim loại hóa trị I, III không phù hợp).
+MgCO₃ → MgO + CO₂ (t°)
+CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O`],
+['Câu 4.2',`n(Fe) = 0,03 → m(B) = 21,84 − 0,03 × 8 = 21,6 g. n(CO) = (23,2 − 21,6) : 16 = 0,1 mol.
+Ba(HCO₃)₂ = NaOH = 0,075 mol; CO₂ trong D: 0,1 + 0,15 = 0,25 mol = n(C) → m = 3 g.
+A: CO 0,1; CO₂ 0,15 → d(A/H₂) = (2,8 + 6,6) : 0,25 : 2 = 18,8.`],
+['Câu 5.1',`a = 2,28 × 44 + 39,6 − 3,26 × 32 = 35,6 g. O: 6n = 4,56 + 2,2 − 6,52 = 0,24 → n(X) = 0,04 mol.
+Kiềm 0,2 mol, dư; glycerol 0,04 mol bay hơi khi cô cạn.
+m = 35,6 + 4 + 5,6 − 0,04 × 92 = 41,52 g.`],
+['Câu 5.2',`Trong b/4 g: C₂H₅OH 0,025 mol → trong 3b/4 g: 0,075 mol.
+CO₂: 472,8 : 197 = 2,4 mol; m(H₂O) = 157,35 − 105,6 = 51,75 g = 2,875 mol.
+3b/4 = 2,4 × 12 + 2,875 × 2 + 0,075 × 16 = 35,75 g → b = 47,67 g.`]
+],
+'Quảng Trị':[
+['Câu 1.1',`A: C₆H₁₂O₆; B: C₂H₅OH; C: CH₃COOH; D: CH₃COONa; E: C₂H₂; F: CH₂=CHCl.
+(1) (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆ (acid, t°)
+(2) C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu)
+(3) C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)
+(4) CH₃COOH + NaOH → CH₃COONa + H₂O
+(5) CH₃COONa + NaOH → CH₄ + Na₂CO₃ (CaO, t°)
+(6) 2CH₄ → C₂H₂ + 3H₂ (1500 °C, làm lạnh nhanh)
+(7) C₂H₂ + HCl → CH₂=CHCl (xúc tác, t°)
+(8) nCH₂=CHCl → (–CH₂–CHCl–)ₙ (xúc tác, t°, p)`],
+['Câu 1.2',`2Cu + O₂ → 2CuO (t°)
+CuO + H₂SO₄ → CuSO₄ + H₂O
+Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O (đặc, t°)
+T có K₂SO₃ (tác dụng CaCl₂) và KHSO₃ (tác dụng NaOH):
+SO₂ + 2KOH → K₂SO₃ + H₂O
+SO₂ + KOH → KHSO₃
+K₂SO₃ + CaCl₂ → CaSO₃↓ + 2KCl
+2KHSO₃ + 2NaOH → K₂SO₃ + Na₂SO₃ + 2H₂O`],
+['Câu 2.1',`50 mL chứa 2,14 g muối, 0,04 mol Cl. Khối lượng ứng với 1 mol Cl: 2,14 : 0,04 = 53,5 → phần còn lại 18n.
+n = 1: 18 là nhóm NH₄ → A: NH₄Cl (không có kim loại nào có M = 18n phù hợp).`],
+['Câu 2.2',`R là S; chọn muối: NaHSO₄, Na₂SO₄, BaSO₄.
+(1) S + O₂ → SO₂ (t°)
+(2) 2SO₂ + O₂ → 2SO₃ (V₂O₅, t°)
+(3) SO₃ + H₂O → H₂SO₄
+Chẳng hạn (4) H₂SO₄ + NaOH → NaHSO₄ + H₂O
+Chẳng hạn (5) NaHSO₄ + NaOH → Na₂SO₄ + H₂O
+Chẳng hạn (6) Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl`],
+['Câu 2.3',`X: CH₃COOH; Y: HO–CH₂–CHO; Z: HCOOCH₃; T: C₃H₇OH.
+2CH₃COOH + Na₂CO₃ → 2CH₃COONa + CO₂↑ + H₂O
+2HO–CH₂–CHO + 2Na → 2NaO–CH₂–CHO + H₂↑
+HO–CH₂–CHO + Ag₂O → HO–CH₂–COOH + 2Ag↓ (dung dịch NH₃, t°)
+HCOOCH₃ + NaOH → HCOONa + CH₃OH (t°)
+2C₃H₇OH + 2Na → 2C₃H₇ONa + H₂↑`],
+['Câu 3.1',`CaC₂ + 2H₂O → Ca(OH)₂ + C₂H₂↑
+Al₄C₃ + 12H₂O → 4Al(OH)₃↓ + 3CH₄↑
+2Al(OH)₃ + Ca(OH)₂ → Ca(AlO₂)₂ + 4H₂O
+2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O (t°)
+CH₄ + 2O₂ → CO₂ + 2H₂O (t°)
+Còn Al(OH)₃ nên Ca(OH)₂ hết: kết tủa (4y − 2x) mol; B chứa x mol Ca(AlO₂)₂.
+CO₂ sinh ra (2x + 3y) mol, dư so với Ca(AlO₂)₂:
+Ca(AlO₂)₂ + 2CO₂ + 4H₂O → 2Al(OH)₃↓ + Ca(HCO₃)₂
+Kết tủa lần hai 2x mol. Hai lần bằng nhau: 4y − 2x = 2x → x = y.`],
+['Câu 3.2',`2Na + 2H₂O → 2NaOH + H₂↑
+Ba + 2H₂O → Ba(OH)₂ + H₂↑
+Na₂O + H₂O → 2NaOH
+BaO + H₂O → Ba(OH)₂
+Ba 0,12 mol. Na x, O z: 23x + 16z = 21,9 − 16,44 = 5,46; x + 0,24 = 2z + 0,1 → x = z = 0,14.
+m(NaOH) = 5,6 g.`],
+['Câu 4.1',`Chất tan nặng 5,55 g, H₂ 0,1 mol. Nếu M không phản ứng thì R = 5,55 : 0,2 = 27,75, loại. Vậy M tan trong kiềm và dư 0,45 g.
+R x mol, M phản ứng x/2: H₂ = x/2 + x/2 = 0,1 → x = 0,1: 0,1R + 0,05M = 5,55 → 2R + M = 111 → R: Na; M: Zn.
+2Na + 2H₂O → 2NaOH + H₂↑
+Zn + 2NaOH → Na₂ZnO₂ + H₂↑
+Na 2,3 g; Zn 0,05 × 65 + 0,45 = 3,7 g.`],
+['Câu 4.2',`X 1,3 mol; Y: 21,6 : 43,2 = 0,5 mol → H₂ phản ứng 0,8 mol. Y còn làm mất màu Br₂ nên H₂ hết → H₂ 0,8 mol; A 0,5 mol.
+M(A) = (21,6 − 1,6) : 0,5 = 40: C₃H₄: CH₃–C≡CH hoặc CH₂=C=CH₂.`],
+['Câu 5.1',`Cu(NO₃)₂ 0,05 mol, phản ứng hết. Nếu R chỉ đẩy Cu thì R phản ứng nặng 0,352 g cho 0,1 mol electron, không có kim loại phù hợp.
+Vậy R tan trong nước, tạo Cu(OH)₂ 4,9 g: m(H₂) = 250 + 2,16 − 4,9 − 247,152 = 0,108 g → R = 20n → R: Ca.
+Ca + 2H₂O → Ca(OH)₂ + H₂↑
+Ca(OH)₂ + Cu(NO₃)₂ → Cu(OH)₂↓ + Ca(NO₃)₂`],
+['Câu 5.2',`0,12 mol E: x + y = 0,12; 2x + 3y = 0,285 → X 0,075; Y 0,045 (tỉ lệ 5 : 3).
+Hai alcohol cùng 3 C, ba muối → X tạo từ C₃H₆(OH)₂ và hai acid.
+17,02 g: X 5k mol CₙH₂ₙ₋₂O₄, Y 3k mol CₘH₂ₘ₋₁₀O₆: 14 × 0,81 + 5k × 62 + 3k × 86 = 17,02 → k = 0,01 → 5n + 3m = 81 → n = 9; m = 12.
+X: C₉H₁₆O₄; Y: (C₂H₃COO)₃C₃H₅.
+m = 0,075 × 188 + 0,045 × 254 + 0,285 × 40 − 0,075 × 76 − 0,045 × 92 = 27,09 g.`]
+],
+'Phổ thông Năng khiếu TP.HCM':[
+['Câu 1',`A: PbO; B: SO₂; C: CO₂; D: CO; E: SO₃; F: H₂SO₄ (dùng hệ số nguyên khi nhập vào máy).
+a) 2PbS + 3O₂ → 2PbO + 2SO₂ (t°)
+b) C + O₂ → CO₂ (t°)
+c) C + CO₂ → 2CO (t°)
+d) PbO + CO → Pb + CO₂ (t°)
+e) 2SO₂ + O₂ → 2SO₃ (V₂O₅, t°)
+f) SO₃ + H₂O → H₂SO₄`],
+['Câu 2',`A: NaHCO₃; B: Na₂CO₃; C: CO₂; D: BaCO₃.
+NaHCO₃ + NaOH → Na₂CO₃ + H₂O
+2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O (t°)
+CO₂ + NaOH → NaHCO₃
+2NaHCO₃ + Ba(OH)₂ → BaCO₃↓ + Na₂CO₃ + 2H₂O`],
+['Câu 3',`a) 14 Na₂CO₃, 6 CaMg(CO₃)₂, 2 CaCO₃, 1 Al₂O₃, 71 SiO₂ (t°) tạo 14Na₂O.6MgO.8CaO.Al₂O₃.71SiO₂ và 28 CO₂.
+b) Khối lượng: Na₂CO₃ 1484; dolomite 1104; CaCO₃ 200; Al₂O₃ 102; SiO₂ 4260; tổng 7150.
+Na₂CO₃ 20,76%; dolomite 15,44%; CaCO₃ 2,8%; Al₂O₃ 1,43%; SiO₂ 59,58%.
+c) M thủy tinh = 5918. Nguyên liệu cho 1 tấn: 7150 : 5918 = 1,208 tấn.`],
+['Câu 4',`a) Đong 60 mL cồn nguyên chất cho vào ống đong 100 mL, thêm từ từ nước tinh khiết, khuấy đều, đến khi đủ 100 mL.
+b) m(dung dịch) = 91,097 g; m(ethanol) = 60 × 0,79074 = 47,444 g; m(H₂O) = 43,653 g → V = 43,73 mL.
+Tổng thể tích hai chất 103,73 mL nhưng dung dịch chỉ có 100 mL: thể tích giảm 3,73 mL khi pha trộn, vì các phân tử xen kẽ và hút nhau.`],
+['Câu 5',`a) C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (t°)
+2C₄₅H₈₆O₆ + 127O₂ → 90CO₂ + 86H₂O (t°)
+b) (C₁₃H₂₇COO)₃C₃H₅.
+c) 1 g glucose: 6 × 22,4 : 180 = 0,747 L; 1 g chất béo: 63,5 × 22,4 : 722 = 1,97 L.
+d) Glucose: 2803 : 180 = 15,57 kJ/g; chất béo: 27820 : 722 = 38,53 kJ/g, gấp khoảng 2,47 lần.`],
+['Câu 6',`A: CaO; B: CO₂; C: CaC₂; D: CO; E: C₂H₂; F: Ca(OH)₂; G: H₂; H: Cl₂; I: NaOH; K: HCl; L: CH₂=CHCl; M: C₂H₄; N: CH₂Cl–CH₂Cl.
+CaCO₃ → CaO + CO₂ (t°)
+CaO + 3C → CaC₂ + CO (t°)
+CaC₂ + 2H₂O → C₂H₂ + Ca(OH)₂
+2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ (điện phân có màng ngăn)
+H₂ + Cl₂ → 2HCl (t°)
+C₂H₂ + HCl → CH₂=CHCl (xúc tác, t°)
+C₂H₂ + H₂ → C₂H₄ (Pd, BaSO₄)
+C₂H₄ + Cl₂ → CH₂Cl–CH₂Cl
+CH₂Cl–CH₂Cl + NaOH → CH₂=CHCl + NaCl + H₂O (t°)
+nCH₂=CHCl → (–CH₂–CHCl–)ₙ (xúc tác, t°, p)`],
+['Câu 7',`C 0,15; H 0,35; N 0,05; O: (4,45 − 1,8 − 0,35 − 0,7) : 16 = 0,1 mol → C₃H₇NO₂ (M = 89).
+CH₃–CH(NH₂)–COOH hoặc H₂N–CH₂–CH₂–COOH (X từ protein là chất thứ nhất, alanine).`]
+],
+'Quốc Học Huế':[
+['Câu 1.1',`M(X₇) = 7,7 : 0,175 = 44, không phải chất hữu cơ → X₇: CO₂.
+X₁: C₄H₁₀; X₂: CH₄; X₃: C₂H₂; X₄: C₂H₄; X₅: CH₃COOH; X₆: CH₃COONa; X₈: (C₆H₁₀O₅)ₙ; X₉: C₆H₁₂O₆; X₁₀: C₂H₅OH; X₁₁: CH₃COOC₂H₅.
+Kiểm tra: M(X₁) = 58 = (28 + 88) : 2.
+(1) C₄H₁₀ → CH₄ + C₃H₆ (cracking)
+(2) 2CH₄ → C₂H₂ + 3H₂ (1500 °C, làm lạnh nhanh)
+(3) C₂H₂ + H₂ → C₂H₄ (Pd/PbCO₃, t°)
+(4) C₄H₁₀ → C₂H₄ + C₂H₆ (cracking)
+(5) 2C₄H₁₀ + 5O₂ → 4CH₃COOH + 2H₂O (xúc tác, t°)
+(6) CH₃COOH + NaOH → CH₃COONa + H₂O
+(7) CH₃COONa + NaOH → CH₄ + Na₂CO₃ (CaO, t°)
+(8) 2CH₃COONa + 4O₂ → Na₂CO₃ + 3CO₂ + 3H₂O (t°)
+(9) 6nCO₂ + 5nH₂O → (C₆H₁₀O₅)ₙ + 6nO₂ (ánh sáng, diệp lục)
+(10) (C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆ (acid, t°)
+(11) C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu)
+(12) C₂H₅OH → C₂H₄ + H₂O (H₂SO₄ đặc, t°)
+(13) C₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)
+(14) C₂H₅OH + CH₃COOH ⇌ CH₃COOC₂H₅ + H₂O (H₂SO₄ đặc, t°)
+(15) CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH (t°)`],
+['Câu 1.2',`4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂ (t°)
+2SO₂ + O₂ → 2SO₃ (V₂O₅, t°)
+SO₃ + H₂O → H₂SO₄
+2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ (điện phân có màng ngăn)
+Fe₂O₃ + 3H₂ → 2Fe + 3H₂O (t°)
+H₂ + Cl₂ → 2HCl (t°)
+FeSO₄: Fe + H₂SO₄ → FeSO₄ + H₂↑
+FeCl₂: Fe + 2HCl → FeCl₂ + H₂↑
+Fe(OH)₃: Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O
+FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl
+Na₂SO₃: SO₂ + 2NaOH → Na₂SO₃ + H₂O
+Nước Javen: Cl₂ + 2NaOH → NaCl + NaClO + H₂O`],
+['Câu 2.1',`Hòa vào nước dư, lọc: BaO, K₂O tan; MgO, CuO không tan.
+BaO + H₂O → Ba(OH)₂
+K₂O + H₂O → 2KOH
+Sục CO₂ dư vào dung dịch, rồi cô cạn và nung nhẹ, hòa vào nước, lọc tách BaCO₃ và K₂CO₃:
+Ba(OH)₂ + 2CO₂ → Ba(HCO₃)₂
+KOH + CO₂ → KHCO₃
+Ba(HCO₃)₂ → BaCO₃↓ + CO₂ + H₂O (t°)
+2KHCO₃ → K₂CO₃ + CO₂ + H₂O (t°)
+BaCO₃ + 2HCl → BaCl₂ + CO₂ + H₂O
+K₂CO₃ + 2HCl → 2KCl + CO₂ + H₂O
+BaCl₂ → Ba + Cl₂ (điện phân nóng chảy)
+2KCl → 2K + Cl₂ (điện phân nóng chảy)
+Khử MgO, CuO bằng H₂ dư, hòa vào HCl dư, lọc được Cu:
+CuO + H₂ → Cu + H₂O (t°)
+MgO + 2HCl → MgCl₂ + H₂O
+MgCl₂ → Mg + Cl₂ (điện phân nóng chảy, sau khi cô cạn trong khí HCl)`],
+['Câu 2.2',`Dẫn M qua nước vôi trong dư: giữ lại SO₂, CO₂ (kết tủa trắng). Khí còn lại gồm C₂H₄, H₂, CO.
+SO₂ + Ca(OH)₂ → CaSO₃↓ + H₂O
+CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O
+Hòa kết tủa trong HCl, dẫn khí qua dung dịch bromine dư: mất màu là có SO₂; khí còn lại làm đục nước vôi trong là có CO₂.
+CaSO₃ + 2HCl → CaCl₂ + SO₂↑ + H₂O
+CaCO₃ + 2HCl → CaCl₂ + CO₂↑ + H₂O
+SO₂ + Br₂ + 2H₂O → H₂SO₄ + 2HBr
+Dẫn khí còn lại qua dung dịch bromine: mất màu là có C₂H₄.
+C₂H₄ + Br₂ → C₂H₄Br₂
+Khí thoát ra làm khô, dẫn qua CuO nung nóng rồi qua CuSO₄ khan và nước vôi trong: CuSO₄ hóa xanh là có H₂; nước vôi đục là có CO.
+CuO + H₂ → Cu + H₂O (t°)
+CuO + CO → Cu + CO₂ (t°)`],
+['Câu 3',`C₂H₂ + H₂ → C₂H₄ (Ni, t°)
+C₂H₂ + 2H₂ → C₂H₆ (Ni, t°)
+C₃H₆ + H₂ → C₃H₈ (Ni, t°)
+C₂H₂ + 2Br₂ → C₂H₂Br₄
+C₃H₆ + Br₂ → C₃H₆Br₂
+C₂H₄ + Br₂ → C₂H₄Br₂
+CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O
+Gọi a, b, c, d là số mol H₂, C₄H₁₀, C₂H₂, C₃H₆ trong m g. Y còn phản ứng với Br₂ nên H₂ hết.
+2c + d − a = 0,15; (2c + d) : (a + b + c + d) = 0,4 : 0,5; 56n(CO₂) − 18n(H₂O) = 21,45.
+Biến đổi: 2c + d = 0,3; a = 0,15; n(CO₂) = 0,6; n(H₂O) = 0,675.
+n(O₂) = 0,6 + 0,3375 = 0,9375 → V = 21 L.`],
+['Câu 4.1',`a. 2Mg + O₂ → 2MgO (t°)
+4Al + 3O₂ → 2Al₂O₃ (t°)
+Mg + 2HCl → MgCl₂ + H₂↑
+Mg + H₂SO₄ → MgSO₄ + H₂↑
+2Al + 6HCl → 2AlCl₃ + 3H₂↑
+2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑
+MgO + 2HCl → MgCl₂ + H₂O
+MgO + H₂SO₄ → MgSO₄ + H₂O
+Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O
+Al₂O₃ + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂O
+b. H trong acid 0,48 mol; H₂ 0,08 → O trong X: (0,48 − 0,16) : 2 = 0,16 mol.
+Kim loại: 24,72 − 0,24 × 35,5 − 0,12 × 96 = 4,68 g. m = 4,68 + 2,56 = 7,24 g.
+Mg : Al = 1 : 2 → Mg 0,06; Al 0,12 mol → %Mg = 30,77%; %Al = 69,23%.`],
+['Câu 4.2',`a. Fe + H₂SO₄ → FeSO₄ + H₂↑
+2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂↑
+H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O
+Al₂(SO₄)₃ + 6NaOH → 2Al(OH)₃↓ + 3Na₂SO₄
+Al(OH)₃ + NaOH → NaAlO₂ + 2H₂O
+FeSO₄ + 2NaOH → Fe(OH)₂↓ + Na₂SO₄
+4Fe(OH)₂ + O₂ → 2Fe₂O₃ + 4H₂O (t°)
+Cu + 2H₂SO₄ → CuSO₄ + SO₂↑ + 2H₂O (đặc, t°)
+b. Fe₂O₃ 0,075 → Fe 0,15; Al: (0,3 − 0,15) : 1,5 = 0,1; Cu 0,12 mol.
+%Al = 2,7 : (8,4 + 2,7 + 7,68) = 14,38%.`],
+['Câu 5',`KOH 7,84 g = 0,14 mol; nước 20,16 g = 1,12 mol. Y: alcohol 5,52 g; H₂ 0,62 mol → alcohol 1,24 − 1,12 = 0,12 mol → M = 46: C₂H₅OH.
+Z: muối 0,12 mol, KOH dư 0,02 mol; K₂CO₃ 0,07 mol. Gọi p là số C của gốc acid:
+44(0,12p − 0,07) + 18(0,12p − 0,05) = 18,34 → p = 3.
+X: C₂H₅COOC₂H₅; m = 0,12 × 102 = 12,24 g.`]
+]
+});
+
 // ===== ĐỀ MỞ TỪ NGUỒN NGOÀI (không chép nguyên văn; mở bản gốc bằng liên kết, lời giải do app soạn) =====
 REAL.push(
 {t:'Hà Nội',k:'Hà Nội 2024',nam:'2024–2025',min:120,h:'',url:'https://drive.google.com/file/d/1j4xd_Y84gln5aBaY8qyYHYFwPzpTCl-E/view',src:'Sở GD&ĐT Hà Nội, đề chính thức ngày 10/6/2024; bản do hoachemistry.com chia sẻ',cd:'5 bài, 10 điểm. Đồng cháy trong oxygen, phân biệt tơ tằm và bông, PH₃; CuS, chuỗi ethylene, lượng natri trong bột canh; điện phân nhôm, muối nitrate, quặng chalcopyrite; hydrogen hóa hydrocarbon, CO₂ với NaOH và Ba(OH)₂; đốt hỗn hợp acid và alcohol'},
@@ -1975,3 +2421,5 @@ REAL.push({"t": "thi thử Ams số 3", "k": "Ams 3", "nam": "", "min": 150, "th
 LOIGIAI['Ams 3']=[["Phần A.I (mỗi câu 0,25)", "1C  2B  3A  4C\nCâu 1: (c) sai vì số mắt xích n khác nhau. Câu 2: đúng (a), (b), (e).\nCâu 3: T là NH₃, làm quỳ tím ẩm hóa xanh. Câu 4: (d) sai, phải trung hòa trước khi thải."], ["Phần A.II (1,0)", "a) Đúng: N₂ phản ứng 2 mol, tạo 4 mol NH₃.\nb) Đúng: 40 − 4 = 36 mol.  c) Đúng: 2 × 92 = 184 kJ.\nd) Sai: xúc tác chỉ giúp phản ứng nhanh đạt cân bằng."], ["Phần A.III (mỗi câu 0,25)", "1) 100 g dung dịch có 35,48 g CuSO₄ và 64,52 g nước. Gọi x mol tinh thể: (35,48 − 160x) : (64,52 − 90x) = 0,207 → x = 0,1565 → 39,1 g.\n2) 880 : 12 × 394 = 28 893 kJ = 28,9 MJ.\n3) 10⁶ : 24,79 × 28 × 0,8 = 903 600 g = 903,6 kg.\n4) n(HCl) = 1 mol = 36,5 g → 100 g dung dịch → 84,7 mL."], ["Câu I", "1a) C₂H₅OH → C₂H₄ + H₂O (H₂SO₄ đặc, 170 °C). Đá bọt giúp sôi đều, tránh trào. (0,25)\n1b) H₂SO₄ đặc oxi hóa một phần ethanol tạo SO₂, CO₂ lẫn vào ethylene; NaOH giữ lại hai khí này. (0,25)\nSO₂ + 2NaOH → Na₂SO₃ + H₂O\nCO₂ + 2NaOH → Na₂CO₃ + H₂O\n2) 2NaCl + 2H₂O → 2NaOH + H₂ + Cl₂ (điện phân có màng ngăn)\nn(NaOH) = 25 kmol → m(muối) = 25 × 58,5 : 0,9 : 0,97 = 1675 kg. (0,25)\nV(Cl₂) = 12,5 × 24,79 = 309,9 m³. (0,25)"], ["Câu II", "1) A saccharose; B glucose; C ethanol; D acetic acid; E ethyl acetate; G bạc. (0,25)\nC₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆ (acid, t°; glucose và fructose)\nC₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu)\nC₂H₅OH + O₂ → CH₃COOH + H₂O (men giấm)\nCH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (H₂SO₄ đặc, t°)\nCH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH (t°)\nC₆H₁₂O₆ + Ag₂O → C₆H₁₂O₇ + 2Ag (dung dịch NH₃, t°) (0,5)\n2a) C₂₅H₅₂ + 38O₂ → 25CO₂ + 26H₂O; 0,1 mol nến cần 3,8 mol O₂ = 94,2 lít → không khí 448,6 lít. (0,25)\n2b) 2,5 × 24,79 = 62 lít CO₂, khoảng 0,21% thể tích phòng, gấp khoảng 5 lần mức CO₂ bình thường trong không khí (0,04%). Nên mở cửa thông gió, không đốt nhiều nến và không để nến cháy khi ngủ. (0,25)"], ["Câu III", "1a) CaO + H₂O → Ca(OH)₂\nCa(OH)₂ + H₂SO₄ → CaSO₄ + 2H₂O\nCa(OH)₂ + 2HCl → CaCl₂ + 2H₂O (0,25)\n1b) n(H₂SO₄) = 4000 mol; n(HCl) = 2000 mol → n(CaO) = 4000 + 1000 = 5000 mol = 280 kg → vôi sống 329,4 kg. (0,25)\n2) Khí khai là NH₃; kết tủa CaCO₃ 0,2 mol → CO₂ 0,2 mol. A là muối ammonium có gốc carbonate, phân hủy hết khi đun; A chứa 0,2 mol C nên M = 15,8 : 0,2 = 79 → NH₄HCO₃. (0,25)\nNH₄HCO₃ → NH₃ + CO₂ + H₂O (t°)\nCO₂ + Ca(OH)₂ → CaCO₃ + H₂O\nNH₄HCO₃ + HCl → NH₄Cl + CO₂ + H₂O (0,25)\n3) Hòa tan vào nước. Thêm BaCl₂ dư, lọc bỏ BaSO₄. Thêm Na₂CO₃ dư, lọc bỏ kết tủa. Thêm HCl dư rồi cô cạn, HCl bay hơi, còn NaCl. (0,25)\nNa₂SO₄ + BaCl₂ → BaSO₄ + 2NaCl\nCaCl₂ + Na₂CO₃ → CaCO₃ + 2NaCl\nMgCl₂ + Na₂CO₃ → MgCO₃ + 2NaCl\nBaCl₂ + Na₂CO₃ → BaCO₃ + 2NaCl\nNa₂CO₃ + 2HCl → 2NaCl + CO₂ + H₂O (0,25)"], ["Câu IV", "1a) CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O\nHCl + NaOH → NaCl + H₂O\nNghiền bột để tăng diện tích tiếp xúc, phản ứng nhanh và hết. (0,25)\n1b) n(HCl phản ứng) = 0,025 − 0,0062 = 0,0188 → n(CaCO₃) = 0,0094 → 0,94 g → 94%. (0,25)\n2a) n(Ca(OH)₂) = 0,2 mol → 0,02 M. (0,25)\n2b) n kết tủa = 2 × 0,2 − 0,32 = 0,08 mol → 8 g.\n2c) 0,15 mol kết tủa: CO₂ 0,15 mol hoặc 2 × 0,2 − 0,15 = 0,25 mol. (0,25)"], ["Câu V", "1) Khí gồm H₂ x mol, CO₂ y mol: x + y = 0,3; 2x + 44y = 0,3 × 16 → x = 0,2; y = 0,1.\n0,2R + 0,1(R + 60) = 13,2 → R = 24: Mg. (0,25)\nMg + 2HCl → MgCl₂ + H₂; MgCO₃ + 2HCl → MgCl₂ + CO₂ + H₂O\nn(HCl dư) = 0,8 − 0,6 = 0,2. m(dd) = 13,2 + 200 − 4,8 = 208,4 g. MgCl₂ 28,5 g: 13,68%; HCl 7,3 g: 3,50%. (0,25)\n2a) Đường hóa đen, sủi bọt, khối than xốp trào lên. (0,25)\nC₁₂H₂₂O₁₁ → 12C + 11H₂O (H₂SO₄ đặc)\nC + 2H₂SO₄ → CO₂ + 2SO₂ + 2H₂O (t°)\n2b) Đồng tan, dung dịch vàng nâu chuyển dần sang xanh: Cu + 2FeCl₃ → CuCl₂ + 2FeCl₂ (0,25)"], ["Câu VI", "1) n = 0,1 mol. n(CO₂) = 2n → 2 nhóm –COOH; n(H₂) = 1,5n → 3 nhóm –OH linh động → thêm 1 nhóm –OH.\nHOOC–CH₂–CH(OH)–COOH (0,25)\n2HOOC–CH₂–CH(OH)–COOH + 6Na → 2NaOOC–CH₂–CH(ONa)–COONa + 3H₂\nHOOC–CH₂–CH(OH)–COOH + 2NaHCO₃ → NaOOC–CH₂–CH(OH)–COONa + 2CO₂ + 2H₂O (0,25)\n2a) C₂H₄ y mol, C₂H₂ z mol: 28y + 26z = 5,4; y + 2z = 0,3 → y = z = 0,1; CH₄ 0,1 mol. Mỗi khí chiếm 33,33%. (0,5)\n2b) n(CO₂) = 0,5; n(H₂O) = 0,5. Khối lượng dung dịch giảm 50 − (22 + 9) = 19 g. (0,25)"]];
 REAL.push({"t": "thi thử Ams số 4", "k": "Ams 4", "nam": "", "min": 150, "thu": 1, "h": "<p><b>ĐỀ THI THỬ SỐ 4, theo cấu trúc đề chuyên Hóa Hà Nội năm 2026</b></p><p><i>Thời gian 150 phút, thang điểm 10. Đề do app soạn để luyện tập, không phải đề của Sở. Cho: H = 1; C = 12; N = 14; O = 16; Na = 23; Mg = 24; Al = 27; P = 31; S = 32; Cl = 35,5; K = 39; Ca = 40; Mn = 55; Fe = 56; Cu = 64; Br = 80; Ag = 108; Ba = 137. Thể tích khí đo ở 25 °C, 1 bar (24,79 L/mol).</i></p><p><b>A. PHẦN TRẮC NGHIỆM (3,0 điểm)</b></p><p><b>I. Trắc nghiệm nhiều phương án lựa chọn (1,0 điểm)</b></p><p><b>Câu 1:</b> Cho các phát biểu sau:</p><p>(a) Acetic acid có tính acid mạnh hơn carbonic acid.</p><p>(b) Cồn 70° là dung dịch chứa 70 g ethanol trong 100 mL dung dịch.</p><p>(c) Chất béo nhẹ hơn nước và không tan trong nước.</p><p>(d) Thủy phân ethyl acetate bằng dung dịch NaOH dư tạo ra ethanol.</p><p>(e) Glucose bị thủy phân trong môi trường acid.</p><p>Số phát biểu đúng là</p><p>A. 2. &emsp; B. 3. &emsp; C. 4. &emsp; D. 5.</p><p><b>Câu 2:</b> Cho các phát biểu sau:</p><p>(a) Nhôm và sắt không tan trong H₂SO₄ đặc, nguội.</p><p>(b) Sắt cháy trong chlorine tạo ra FeCl₂.</p><p>(c) Đồng tan được trong dung dịch HCl loãng (không có oxygen).</p><p>(d) Khí CO khử được Al₂O₃ ở nhiệt độ cao.</p><p>(e) Sodium được bảo quản trong dầu hỏa.</p><p>Số phát biểu đúng là</p><p>A. 2. &emsp; B. 3. &emsp; C. 4. &emsp; D. 5.</p><p><b>Câu 3:</b> Bốn dung dịch cùng nồng độ 0,1 M gồm HCl, CH₃COOH, NaCl, NaOH được kí hiệu ngẫu nhiên là X, Y, Z, T, có pH lần lượt khoảng 1; 3; 7; 13. Phát biểu nào sau đây <b>không</b> đúng?</p><p>A. X phản ứng với T tạo ra muối có trong Z.<br>B. Cùng thể tích, X và Y trung hòa vừa hết cùng một lượng NaOH.<br>C. T làm phenolphthalein hóa hồng.<br>D. Ở cùng điều kiện, Y phản ứng với magnesium nhanh hơn X.</p><p><b>Câu 4:</b> Cho các phát biểu sau:</p><p>(a) Sắt bị gỉ khi tiếp xúc đồng thời với nước và oxygen.</p><p>(b) Sơn hoặc bôi dầu mỡ lên bề mặt giúp thép lâu gỉ.</p><p>(c) Đá khô dùng để bảo quản lạnh là CO₂ ở thể rắn.</p><p>(d) Có thể dùng dung dịch formaldehyde (formol) để bảo quản cá, thịt làm thức ăn.</p><p>Số phát biểu đúng là</p><p>A. 1. &emsp; B. 2. &emsp; C. 3. &emsp; D. 4.</p><p><b>II. Trắc nghiệm đúng/sai (1,0 điểm)</b></p><p>Superphosphate đơn được sản xuất từ quặng phosphorite chứa 77,5% Ca₃(PO₄)₂ (còn lại là tạp chất trơ) theo phản ứng: Ca₃(PO₄)₂ + 2H₂SO₄ → Ca(H₂PO₄)₂ + 2CaSO₄. Coi phản ứng xảy ra hoàn toàn, sản phẩm được làm khô và còn chứa toàn bộ tạp chất.</p><p>a) Để phản ứng hết 1 tấn quặng cần 700 kg dung dịch H₂SO₄ 70%.</p><p>b) Cả hai muối trong sản phẩm đều cung cấp nguyên tố phosphorus cho cây.</p><p>c) Độ dinh dưỡng của superphosphate đơn thu được là khoảng 23,8%.</p><p>d) Nếu thay H₂SO₄ bằng H₃PO₄ thì phân thu được có độ dinh dưỡng cao hơn.</p><p><b>III. Trắc nghiệm trả lời ngắn (1,0 điểm)</b></p><p><b>Câu 1.</b> Hòa tan hết 10,2 g hỗn hợp Mg và Al trong dung dịch HCl dư, được 12,395 lít H₂ (đkc). Tính khối lượng muối khan thu được (gam).</p><p><b>Câu 2.</b> Từ 10 tấn quặng magnetite chứa 69,6% Fe₃O₄ sản xuất được bao nhiêu tấn gang chứa 95% sắt, biết hiệu suất là 90%? (làm tròn đến hàng phần mười)</p><p><b>Câu 3.</b> Aspirin được điều chế từ salicylic acid: C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂ (C₇H₆O₃ là salicylic acid, C₉H₈O₄ là aspirin). Để sản xuất 1 triệu viên, mỗi viên chứa 81 mg aspirin, cần bao nhiêu kg salicylic acid nếu hiệu suất là 90%?</p><p><b>Câu 4.</b> Để tráng bạc 1000 ruột phích, mỗi ruột cần 0,54 g bạc, phải dùng bao nhiêu gam glucose nếu hiệu suất là 80%? Biết 1 mol glucose tạo ra 2 mol bạc.</p><p><b>B. PHẦN TỰ LUẬN (7,0 điểm)</b></p><p><b>Câu I (1,0 điểm)</b></p><p><b>1.</b> Điều chế CO₂ từ đá vôi và dung dịch HCl. Khí sinh ra lần lượt đi qua bình (1) đựng dung dịch NaHCO₃ bão hòa và bình (2) đựng H₂SO₄ đặc.</p><p>a) Vì sao không nên thay HCl bằng H₂SO₄ loãng? b) Nêu vai trò của mỗi bình, viết phương trình hóa học ở bình (1).</p><p><b>2.</b> Hydrogen cho xe buýt được sản xuất theo phản ứng CH₄ + 2H₂O → CO₂ + 4H₂, hiệu suất 80%. Mỗi 100 km xe tiêu thụ 8 kg hydrogen. Xe buýt chạy dầu tiêu thụ 30 lít dầu (D = 0,85 g/mL, coi là C₁₆H₃₄) cho cùng quãng đường.</p><p>a) Tính khối lượng CH₄ cần dùng cho 100 km. b) So sánh khối lượng CO₂ sinh ra trong hai trường hợp (chỉ tính CO₂ tạo thành từ phản ứng sản xuất hydrogen và từ việc đốt dầu).</p><p><b>Câu II (1,25 điểm)</b></p><p><b>1.</b> Cho sơ đồ: X → A → B → D → E → F và D → X. Biết X là khí không cháy, có trong không khí; A là chất rắn không tan trong nước lạnh, có nhiều trong gạo, khoai; B có vị ngọt; D có phân tử khối 46; E có công thức C₄H₆; F là một loại cao su tổng hợp. Xác định các chất và viết các phương trình hóa học, ghi rõ điều kiện.</p><p><b>2.</b> Dầu diesel sinh học được điều chế từ chất béo: (C₁₇H₃₃COO)₃C₃H₅ + 3CH₃OH → 3C₁₇H₃₃COOCH₃ + C₃H₅(OH)₃. Từ 884 kg chất béo trên, hiệu suất 95%.</p><p>a) Tính khối lượng diesel sinh học C₁₇H₃₃COOCH₃ và glycerol thu được. b) Nêu một ưu điểm về môi trường của diesel sinh học so với dầu mỏ.</p><p><b>Câu III (1,5 điểm)</b></p><p><b>1.</b> Magnesium được sản xuất từ nước biển: dùng Ca(OH)₂ kết tủa Mg(OH)₂ từ MgCl₂, hòa tan kết tủa bằng HCl, cô cạn rồi điện phân nóng chảy MgCl₂. Nước biển chứa 0,13% nguyên tố magnesium về khối lượng, hiệu suất cả quá trình 75%.</p><p>a) Viết các phương trình hóa học. b) Tính khối lượng nước biển cần dùng để sản xuất 1 tấn magnesium.</p><p><b>2.</b> Khoáng vật T gồm hai muối carbonate trung hòa của hai kim loại hóa trị II. Nung 18,4 g T đến khối lượng không đổi được 9,6 g hỗn hợp hai oxide B và khí D. Cho B vào nước dư, còn lại 4,0 g chất rắn trắng không tan và dung dịch làm phenolphthalein hóa hồng; sục D vào dung dịch này thấy vẩn đục. Hai oxide trong B có số mol bằng nhau. Lập luận tìm công thức của T và viết các phương trình hóa học.</p><p><b>3.</b> Trình bày cách tách riêng từng khí ra khỏi hỗn hợp gồm CH₄, C₂H₄, CO₂. Viết các phương trình hóa học.</p><p><b>Câu IV (1,0 điểm)</b></p><p><b>1.</b> Vitamin C (C₆H₈O₆) phản ứng với iodine: C₆H₈O₆ + I₂ → C₆H₆O₆ + 2HI. Hòa tan một viên ghi \"vitamin C 500 mg\" thành 250 mL dung dịch. Chuẩn độ 25 mL dung dịch này với chỉ thị hồ tinh bột, hết 14,2 mL dung dịch I₂ 0,02 M.</p><p>a) Nêu dấu hiệu nhận biết thời điểm dừng chuẩn độ, giải thích. b) Tính khối lượng vitamin C trong viên và so với nhãn.</p><p><b>2.</b> Túi sưởi ấm nặng 40 g chứa 50% bột sắt, hoạt động nhờ phản ứng 4Fe + 3O₂ → 2Fe₂O₃, tỏa 1648 kJ khi 4 mol Fe phản ứng.</p><p>a) Vì sao dùng sắt ở dạng bột mịn và chỉ bóc lớp vỏ kín khi cần dùng? b) Tính nhiệt tỏa ra khi toàn bộ sắt phản ứng. Nếu 60% lượng nhiệt này làm nóng 1 kg nước thì nhiệt độ nước tăng bao nhiêu? (nhiệt dung riêng của nước là 4,18 J/(g·°C))</p><p><b>Câu V (1,0 điểm)</b></p><p><b>1.</b> Dung dịch X chứa 0,05 mol HCl và 0,1 mol AlCl₃. Cho V lít dung dịch NaOH 1 M vào X, thu được 3,9 g kết tủa. Tính các giá trị có thể có của V.</p><p><b>2.</b> Nêu hiện tượng và viết phương trình hóa học: a) Cho mẩu barium vào dung dịch (NH₄)₂SO₄, đun nhẹ. b) Dẫn khí sinh ra khi cho FeS tác dụng với dung dịch HCl vào dung dịch CuSO₄.</p><p><b>Câu VI (1,25 điểm)</b></p><p><b>1.</b> Ba ester P, Q, R cùng công thức phân tử C₄H₈O₂. Cho 8,8 g mỗi chất tác dụng vừa đủ với dung dịch NaOH, khối lượng muối khan thu được lần lượt là 8,2 g; 9,6 g; 6,8 g. Viết các công thức cấu tạo có thể có của P, Q, R và phương trình hóa học của P.</p><p><b>2.</b> Chất Y chứa C, H, O. Đốt cháy hoàn toàn 9 g Y cần 7,437 lít O₂ (đkc), được số mol CO₂ bằng số mol H₂O. Phân tử khối của Y là 90. Cho 0,1 mol Y tác dụng với Na dư được 0,1 mol H₂; tác dụng với NaHCO₃ dư được 0,1 mol CO₂. Phân tử Y có một nhóm –CH₃.</p><p>a) Tìm công thức phân tử và công thức cấu tạo của Y. b) Y tách nước khi đun với H₂SO₄ đặc tạo chất Z mạch hở, làm mất màu nước bromine. Viết phương trình tạo Z và phương trình của Z với bromine.</p>"});
 LOIGIAI['Ams 4']=[["Phần A.I (mỗi câu 0,25)", "1B  2A  3D  4C\nCâu 1: đúng (a), (c), (d). Cồn 70° có 70 mL ethanol trong 100 mL dung dịch.\nCâu 2: đúng (a), (e). Câu 3: X là HCl, Y là CH₃COOH; acid mạnh hơn phản ứng nhanh hơn.\nCâu 4: (d) sai, formaldehyde độc, bị cấm dùng cho thực phẩm."], ["Phần A.II (1,0)", "a) Đúng: 775 : 310 = 2,5 kmol → H₂SO₄ 5 kmol = 490 kg → 700 kg dung dịch.\nb) Sai: CaSO₄ không chứa phosphorus.\nc) Đúng: m = 2,5 × 234 + 5 × 136 + 225 = 1490 kg; P₂O₅ 2,5 × 142 = 355 kg → 23,8%.\nd) Đúng: thu được Ca(H₂PO₄)₂ không lẫn CaSO₄ (superphosphate kép)."], ["Phần A.III (mỗi câu 0,25)", "1) n(H₂) = 0,5 → m(Cl) = 35,5 g → 45,7 g.\n2) 6960 kg : 232 = 30 kmol → Fe 90 kmol = 5040 kg × 0,9 : 0,95 = 4775 kg ≈ 4,8 tấn.\n3) 81 kg × 138 : 180 : 0,9 = 69 kg.\n4) n(Ag) = 540 : 108 = 5 mol → glucose 2,5 : 0,8 = 3,125 mol = 562,5 g."], ["Câu I", "1a) CaSO₄ ít tan, bám quanh đá vôi làm phản ứng chậm dần rồi gần như dừng. (0,25)\n1b) Bình (1) giữ khí HCl, bình (2) làm khô khí. NaHCO₃ + HCl → NaCl + CO₂ + H₂O (0,25)\n2a) n(H₂) = 4 kmol → CH₄: 4 : 4 : 0,8 = 1,25 kmol = 20 kg. (0,25)\n2b) Hydrogen: CO₂ 1 kmol = 44 kg. Dầu: 25 500 g : 226 = 112,8 mol → CO₂ 1805 mol = 79,4 kg. Dùng hydrogen thải ít hơn khoảng 45%. (0,25)"], ["Câu II", "1) X: CO₂; A: tinh bột; B: glucose; D: ethanol; E: CH₂=CH–CH=CH₂; F: cao su buna. (0,25)\n6nCO₂ + 5nH₂O → (C₆H₁₀O₅)ₙ + 6nO₂ (ánh sáng, diệp lục)\n(C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆ (acid, t°)\nC₆H₁₂O₆ → 2C₂H₅OH + 2CO₂ (men rượu)\n2C₂H₅OH → C₄H₆ + H₂ + 2H₂O (xúc tác, t°)\nnCH₂=CH–CH=CH₂ → (–CH₂–CH=CH–CH₂–)ₙ (Na, t°, p)\nC₂H₅OH + 3O₂ → 2CO₂ + 3H₂O (t°) (0,5)\n2a) 1 kmol chất béo → diesel sinh học 3 × 296 × 0,95 = 843,6 kg; glycerol 92 × 0,95 = 87,4 kg. (0,25)\n2b) Nguyên liệu tái tạo được, chứa rất ít sulfur nên ít thải SO₂. (0,25)"], ["Câu III", "1a) MgCl₂ + Ca(OH)₂ → Mg(OH)₂ + CaCl₂\nMg(OH)₂ + 2HCl → MgCl₂ + 2H₂O\nMgCl₂ → Mg + Cl₂ (điện phân nóng chảy) (0,25)\n1b) 1 : 0,0013 : 0,75 = 1026 tấn. (0,25)\n2) D là CO₂: 18,4 − 9,6 = 8,8 g = 0,2 mol → hai oxide có tổng 0,2 mol, mỗi oxide 0,1 mol.\nOxide không tan: 4,0 : 0,1 = 40 → MgO. Oxide tan: 5,6 : 0,1 = 56 → CaO.\nT: CaCO₃·MgCO₃ (dolomite). (0,25)\nCaCO₃ → CaO + CO₂ (t°); MgCO₃ → MgO + CO₂ (t°)\nCaO + H₂O → Ca(OH)₂; CO₂ + Ca(OH)₂ → CaCO₃ + H₂O (0,25)\n3) Dẫn qua NaOH dư giữ CO₂, cho dung dịch thu được tác dụng H₂SO₄ loãng để lấy lại CO₂. (0,25)\nCO₂ + 2NaOH → Na₂CO₃ + H₂O\nNa₂CO₃ + H₂SO₄ → Na₂SO₄ + CO₂ + H₂O\nKhí còn lại qua dung dịch bromine dư, giữ C₂H₄; CH₄ thoát ra. Đun sản phẩm với bột Zn lấy lại C₂H₄. (0,25)\nC₂H₄ + Br₂ → C₂H₄Br₂\nC₂H₄Br₂ + Zn → C₂H₄ + ZnBr₂ (t°)"], ["Câu IV", "1a) Dung dịch xuất hiện màu xanh tím bền: khi hết vitamin C, giọt I₂ dư gặp hồ tinh bột. (0,25)\n1b) n(I₂) = 2,84×10⁻⁴ → cả viên 2,84×10⁻³ mol × 176 = 499,8 mg, phù hợp với nhãn. (0,25)\n2a) Bột mịn tăng diện tích tiếp xúc nên tỏa nhiệt đủ nhanh; vỏ kín ngăn oxygen để sắt không phản ứng trước khi dùng. (0,25)\n2b) n(Fe) = 20 : 56 = 0,357 mol → Q = 0,357 × 412 = 147,1 kJ. 60% là 88,3 kJ → nước tăng 88 300 : (1000 × 4,18) ≈ 21,1 °C. (0,25)"], ["Câu V", "1) n(Al(OH)₃) = 0,05 mol. NaOH trung hòa HCl hết 0,05 mol.\nTH1, AlCl₃ dư: V = 0,05 + 3 × 0,05 = 0,2 lít. (0,25)\nTH2, kết tủa tan một phần: V = 0,05 + 4 × 0,1 − 0,05 = 0,4 lít. (0,25)\n2a) Barium tan, sủi bọt khí, kết tủa trắng, có mùi khai. (0,25)\nBa + 2H₂O → Ba(OH)₂ + H₂\nBa(OH)₂ + (NH₄)₂SO₄ → BaSO₄ + 2NH₃ + 2H₂O (t°)\n2b) Kết tủa đen, màu xanh nhạt dần. (0,25)\nFeS + 2HCl → FeCl₂ + H₂S\nH₂S + CuSO₄ → CuS + H₂SO₄"], ["Câu VI", "1) n = 0,1 mol. Muối M = 82 (CH₃COONa), 96 (C₂H₅COONa), 68 (HCOONa).\nP: CH₃COOC₂H₅; Q: C₂H₅COOCH₃; R: HCOOCH₂CH₂CH₃ hoặc HCOOCH(CH₃)₂. (0,25)\nCH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH (t°) (0,25)\n2a) n(CO₂) = n(H₂O) = a: 44a + 18a = 9 + 9,6 = 18,6 → a = 0,3; n(Y) = 0,1 → C₃H₆O₃. (0,25)\nCó 1 nhóm –COOH và 1 nhóm –OH, có –CH₃: CH₃–CH(OH)–COOH (lactic acid). (0,25)\n2b) CH₃–CH(OH)–COOH → CH₂=CH–COOH + H₂O (H₂SO₄ đặc, t°)\nCH₂=CH–COOH + Br₂ → CH₂Br–CHBr–COOH (0,25)"]];
+// Đề Quốc Học Huế bị dính vào cuối đề Quảng Trị trong file gốc: tách thành đề riêng, nối cuối để giữ nguyên mã các đề cũ
+(() => { const d = REAL[29], i = d.h.indexOf('KỲ THI TUYẾN SINH'); if (i < 0) return; const j = d.h.lastIndexOf('<p', i), k = d.h.indexOf('Câu l', i), l = d.h.lastIndexOf('<p', k); REAL.push(Object.assign({}, d, {t: 'Quốc Học Huế', min: 120, h: d.h.slice(l).replace('Câu l', 'Câu 1')})); d.h = d.h.slice(0, j); })();
