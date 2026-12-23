@@ -579,7 +579,7 @@ e:[['Hoàn thành chuỗi: tinh bột → glucose → ethanol → acetic acid �
 // ===== LỘ TRÌNH 24 TUẦN (tuần 0 bắt đầu 22/12/2026) =====
 const START = '2026-12-21'; // thứ Hai của tuần 0
 const W = [
-{w:0,c:0,t:'Kiểm tra đầu vào',d:'Làm bài đầu vào 45 phút và một đề chuyên làm thử. Xem bản đồ 12 mảng để biết 3 mảng yếu nhất.',test:'dauvao'},
+{w:0,c:0,t:'Kiểm tra đầu vào',d:'Làm bài đầu vào 45 phút, xem bản đồ 12 mảng để biết 3 mảng yếu nhất, rồi học 4 buổi bù và làm bài kiểm tra lại.',test:'dauvao'},
 {w:1,c:1,t:'Mol và phương trình'},{w:2,c:1,t:'Dung dịch và pha chế'},{w:3,c:1,t:'Oxide và acid'},
 {w:4,c:1,t:'Base và muối'},{w:5,c:1,t:'Phân bón và chuỗi vô cơ'},{w:6,c:1,t:'Kim loại'},
 {w:7,c:1,t:'Tuần Tết',d:'Mùng 1 Tết là 6/2/2027. Nghỉ từ khoảng 4/2, học bù học phần tuần 6 vào cuối tuần này. Mỗi ngày chỉ ôn thẻ ghi nhớ 10–15 phút để giữ phương trình.'},
@@ -1097,6 +1097,7 @@ function buildTest(id) {
     const ids = ['u01','u02','u03','u05','u06','u07','u08','u11','u13','u22','u24','u26'];
     return {id, t: 'Bài kiểm tra đầu vào', min: 45, mcq: ids.flatMap(x => [qItem(unitById(x), 0), qItem(unitById(x), 1)]), mp: 10 / 24, ess: []};
   }
+  if (id === 'ktlai') return {id, t: 'Kiểm tra lại sau học bù', min: 30, mcq: KTLV.map(([u, q]) => qItem(unitById(u), q)), mp: 10 / 16, ess: []};
   if (/^cd[123]$/.test(id)) {
     const r = rng(id.charCodeAt(2) * 97);
     const us = id === 'cd1' ? range(1, 12) : id === 'cd2' ? range(13, 21) : range(22, 31);
@@ -1111,11 +1112,11 @@ function buildTest(id) {
   const ess = [...vo, ...hc].map((u, i) => ({uid: u.id, q: u.e[0][0], s: u.e[0][1], p: i === 4 ? 2 : 1.5}));
   return {id, t: `Đề mô phỏng số ${n}`, min: 150, mcq, mp: 0.25, ess};
 }
-const TESTS = ['dauvao', 'cd1', 'cd2', 'cd3', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+const TESTS = ['dauvao', 'ktlai', 'cd1', 'cd2', 'cd3', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
 const LG = x => LOIGIAI[x.k || x.t];
 const isReal = id => /^r\d+$/.test(id) && REAL[+id.slice(1)];
 const testName = id => isReal(id) ? `Đề ${REAL[+id.slice(1)].t} ${REAL[+id.slice(1)].nam}`.trim() : buildTest(id).t;
-const RW = {0: ['Lào Cai'], 14: ['Đông Anh 2026'], 20: ['Ams 1', 'Hà Nội', 'Hà Nội 2024'], 21: ['Ams 2', 'Ams 3', 'ĐHSP 2025'], 22: ['Ams 4', 'Hà Nội 2026']};
+const RW = {8: ['Lào Cai'], 14: ['Đông Anh 2026'], 20: ['Ams 1', 'Hà Nội', 'Hà Nội 2024'], 21: ['Ams 2', 'Ams 3', 'ĐHSP 2025'], 22: ['Ams 4', 'Hà Nội 2026']};
 const realChips = w => (RW[w] || []).map(t => `<a class="chip t" href="#thi-r${REAL.findIndex(x => (x.k || x.t) === t)}">${/^Ams/.test(t) ? 'Đề thi thử ' : 'Đề thật '}${esc(t)}</a>`).join('');
 
 // ---- bảng tuần hoàn học phần ----
@@ -1141,6 +1142,7 @@ V.home = () => {
   <div><b>${due}</b><span class="sm">thẻ cần ôn</span></div><div><b>${streak()}</b><span class="sm">ngày học liên tiếp</span></div><div><b>${pred ? pred.v.toFixed(1) : '–'}</b><span class="sm">điểm dự đoán</span></div></div>
   <div class="row" style="margin-top:12px"><a href="#the"><button>Ôn thẻ nhớ</button></a><a href="#lab"><button class="s">Vào phòng thí nghiệm</button></a></div>
   ${tests[0] ? `<p class="sm mut">Đề gần nhất: ${esc(testName(tests[0].id))} — ${tests[0].sc.toFixed(2)}/10</p>` : `<p class="sm mut">Chưa làm đề nào. Bắt đầu bằng bài kiểm tra đầu vào.</p>`}</div></div>
+  ${vaThe()}
   <h2 style="margin-top:26px">Bảng tuần hoàn học phần</h2>${ptable()}
   <div class="card" style="margin-top:20px"><h3>Nhịp học một tuần</h3><div class="scroll"><table class="tt">${RHYTHM.map(r => `<tr><td style="text-align:left"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td style="text-align:left">${esc(r[2])}</td></tr>`).join('')}</table></div></div>`;
 };
@@ -1977,9 +1979,9 @@ function testBind(id) {
       const sc = Math.min(10, mcqOk * t.mp + es); S.tests[id] = {id, sc, d: today()}; markDay(); document.querySelectorAll('[data-o],[data-w]').forEach(x => { x.disabled = true; }); $('#tsub').disabled = true; delete NH[id]; luuNhap();
       $('#tres').innerHTML = `<b>${num(sc, 2)}/10.</b> Trắc nghiệm ${num(mcqOk * t.mp, 2)}, tự luận ${num(es, 2)}. Đã lưu.`;
     } else {
-      const sc = mcqOk * t.mp; S.tests[id] = {id, sc, d: today()};
+      const sc = mcqOk * t.mp, ch = t.mcq.map((it, i) => { const e = $('#tq').querySelector(`.opt.sel[data-q="t${i}"]`); return e ? +e.dataset.j : null; }); S.tests[id] = {id, sc, d: today(), ch};
       if (id === 'dauvao') { const per = {}; t.mcq.forEach((it, i) => { const sel = $('#tq').querySelector(`.opt.sel[data-q="t${i}"]`); per[it.uid] = (per[it.uid] || 0) + (sel && +sel.dataset.j === it.a ? 50 : 0); }); S.dv = {d: today(), per}; Object.entries(per).forEach(([u, p]) => { if (S.quiz[u] == null) S.quiz[u] = Math.min(60, p); }); }
-      save(); $('#tres').textContent = `Điểm: ${sc.toFixed(2)}/10.`; $('#tsub').disabled = true; if (id === 'dauvao') { const k = document.createElement('div'); k.className = 'card'; k.style.marginTop = '14px'; k.innerHTML = `<h3>3 mảng cần ưu tiên</h3>${uuTienHTML()}<h3 style="margin-top:16px">Kết quả 12 mảng</h3><div class="mg">${M12.map(m => `<div class="m${S.dv.per[m[1]]}"><b>${S.dv.per[m[1]] / 50}/2</b> ${esc(m[0])}</div>`).join('')}</div><p class="sm mut">Mỗi mảng mới có 2 câu nên kết quả chỉ để định hướng. Điểm đã lưu, báo cho bố mẹ hoặc thầy cô xem.</p><div class="row"><a href="#lo-trinh"><button>Xem lộ trình đã chỉnh</button></a></div>`; $('#tsub').closest('.row').after(k); k.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+      save(); $('#tres').textContent = `Điểm: ${sc.toFixed(2)}/10.`; $('#tsub').disabled = true; if (id === 'ktlai') { const k = document.createElement('div'); k.className = 'card'; k.style.marginTop = '14px'; k.innerHTML = ktlaiKQ(t.mcq, t.mcq.map((it, i) => ch[i] === it.a)); $('#tsub').closest('.row').after(k); k.scrollIntoView({behavior: 'smooth', block: 'start'}); } if (id === 'dauvao') { const k = document.createElement('div'); k.className = 'card'; k.style.marginTop = '14px'; k.innerHTML = `<h3>3 mảng cần ưu tiên</h3>${uuTienHTML()}<h3 style="margin-top:16px">Kết quả 12 mảng</h3><div class="mg">${M12.map(m => `<div class="m${S.dv.per[m[1]]}"><b>${S.dv.per[m[1]] / 50}/2</b> ${esc(m[0])}</div>`).join('')}</div><p class="sm mut">Mỗi mảng mới có 2 câu nên kết quả chỉ để định hướng. Điểm đã lưu, báo cho bố mẹ hoặc thầy cô xem.</p><div class="row"><a href="#va"><button>Học bù ngay</button></a><a href="#lo-trinh"><button class="s">Xem lộ trình đã chỉnh</button></a></div>`; $('#tsub').closest('.row').after(k); k.scrollIntoView({behavior: 'smooth', block: 'start'}); }
     }
   };
 }
@@ -2204,6 +2206,152 @@ function anhBind(goc, lay) { // lay(ma) → {de, ten, loiGiai}
 const anhHoSo = () => `<div class="card"><h3>Chấm ảnh bài viết tay</h3><p class="sm mut">Dán link chấm ảnh (Web App riêng, có đoạn ?cham=…). Có link thì mỗi bài tự luận hiện thêm mục "Chấm ảnh bài viết tay". Ảnh đi qua Web App của gia đình tới Gemini, không lưu lại trên Sheet.</p><label class="sm" for="s-anh">Link chấm ảnh</label><input id="s-anh" value="${esc(SY.anh || '')}" placeholder="https://script.google.com/macros/s/…/exec?cham=…"><p id="s-am" class="sm" role="status"></p></div>`;
 const anhHoSoOn = () => { $('#s-anh').onchange = e => { SY.anh = e.target.value.trim(); luuSY(); $('#s-am').textContent = !SY.anh ? 'Đã tắt chấm ảnh.' : tachCham(SY.anh) ? 'Đã lưu. Mở một bài tự luận để dùng.' : 'Link chưa đúng, cần có đủ ?cham= và 16 kí tự.'; }; };
 
+// ================= VÁ LỖ HỔNG SAU BÀI ĐẦU VÀO: 4 buổi học và luyện, rồi kiểm tra lại =================
+// bài luyện: ['cb', phương trình đúng, gợi ý, giải] | ['so', đề, đáp số, đơn vị, gợi ý, giải] | ['ch', đề, [4 lựa chọn], đúng, gợi ý, giải]
+const VA = [
+{t: 'Cân bằng phương trình', p: 30, u: 'u02', muc: 'Cân bằng đúng phương trình có oxide, base, muối mà không phải mò số.',
+ hoc: ['Chỉ được thêm hệ số đứng trước công thức. Không sửa chỉ số trong công thức: Fe₂O₃ không được đổi thành FeO₃.',
+  'Thứ tự nên làm: kim loại trước, rồi phi kim, sau đó H, cuối cùng đếm O để kiểm tra.',
+  'Nhóm nguyên tử giữ nguyên hai vế thì đếm cả nhóm: SO₄, NO₃, PO₄, OH.',
+  'Một vế có số O lẻ, vế kia luôn chẵn (O₂): nhân đôi chất có số O lẻ. Ví dụ Al + O₂ → Al₂O₃ cần 2Al₂O₃.',
+  'CO hoặc H₂ khử oxide: mỗi phân tử lấy đúng 1 nguyên tử O. Oxide có mấy O thì cần bấy nhiêu CO (hoặc H₂).'],
+ mau: ['Cân bằng: Fe₂O₃ + CO → Fe + CO₂', ['Fe₂O₃ có 3 nguyên tử O, mỗi CO lấy 1 O → cần 3CO, tạo 3CO₂.', 'Vế trái có 2 Fe → 2Fe.', 'Kiểm tra O: trái 3 + 3 = 6; phải 3 × 2 = 6. Đúng.', 'Kết quả: Fe₂O₃ + 3CO → 2Fe + 3CO₂.']],
+ bai: [
+  ['cb', 'Mg + 2HCl → MgCl₂ + H₂', 'Vế phải có 2 Cl và 2 H.', 'MgCl₂ có 2 Cl nên cần 2HCl; 2 H vừa đủ tạo 1 H₂.'],
+  ['cb', '4Al + 3O₂ → 2Al₂O₃', 'Al₂O₃ có 3 O (lẻ), nhân đôi trước.', '2Al₂O₃ có 6 O → 3O₂; có 4 Al → 4Al.'],
+  ['cb', '2Fe + 3Cl₂ → 2FeCl₃', 'FeCl₃ có 3 Cl (lẻ), vế trái Cl luôn chẵn.', '2FeCl₃ có 6 Cl → 3Cl₂; 2 Fe → 2Fe.'],
+  ['cb', 'Fe₃O₄ + 4CO → 3Fe + 4CO₂', 'Đếm số O của oxide: mỗi CO lấy 1 O.', 'Oxide có 4 O → 4CO, tạo 4CO₂; 3 Fe → 3Fe.'],
+  ['cb', 'FeCl₃ + 3NaOH → Fe(OH)₃ + 3NaCl', 'Đếm nhóm OH: vế phải có 3 nhóm.', '3 nhóm OH → 3NaOH → 3NaCl; Cl: 3 = 3.'],
+  ['cb', '2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂', 'Đếm nhóm SO₄ trước.', '3 nhóm SO₄ → 3H₂SO₄ → 3H₂; 2 Al → 2Al.'],
+  ['cb', 'Fe₂O₃ + 6HCl → 2FeCl₃ + 3H₂O', 'Fe trước: 2 Fe → 2FeCl₃, rồi đếm Cl.', '2FeCl₃ có 6 Cl → 6HCl → 3H₂O; O: 3 = 3.'],
+  ['cb', '2Fe(OH)₃ → Fe₂O₃ + 3H₂O', 'Vế phải có 2 Fe.', '2Fe(OH)₃ có 6 H → 3H₂O; O: 6 = 3 + 3.'],
+  ['cb', '3BaCl₂ + Al₂(SO₄)₃ → 3BaSO₄ + 2AlCl₃', 'Đếm nhóm SO₄, sau đó Ba, rồi Al, Cl.', '3 nhóm SO₄ → 3BaSO₄ → 3BaCl₂; 2 Al → 2AlCl₃; Cl: 6 = 6.'],
+  ['cb', '4FeS₂ + 11O₂ → 2Fe₂O₃ + 8SO₂', 'Bài khó: đặt 4FeS₂ trước để số O chẵn.', '4 Fe → 2Fe₂O₃ (6 O); 8 S → 8SO₂ (16 O); tổng 22 O → 11O₂.']]},
+{t: 'Tính theo phương trình, tìm chất dư', p: 45, u: 'u02', muc: 'Đề cho số liệu của hai chất thì luôn biết chất nào hết, chất nào dư.',
+ hoc: ['Bước 1: đổi hết ra mol. n = m : M; với khí ở đkc n = V : 24,79.',
+  'Bước 2: viết và cân bằng phương trình.',
+  'Bước 3: đề cho số liệu của cả hai chất tham gia thì lập tỉ số "số mol : hệ số" cho từng chất. Tỉ số nào nhỏ hơn thì chất đó hết.',
+  'Bước 4: tính mọi thứ theo chất hết. Số mol dư = ban đầu − đã phản ứng.',
+  'Lỗi hay gặp: so thẳng số mol mà quên chia hệ số; hoặc tính sản phẩm theo chất còn dư.',
+  'Hiệu suất: tính sản phẩm thì nhân H; tính chất đầu cần lấy thì chia H.'],
+ mau: ['Cho 8,1 g Al vào dung dịch chứa 0,6 mol HCl. Chất nào dư? Tính thể tích H₂ (đkc).', ['n(Al) = 8,1 : 27 = 0,3 mol; n(HCl) = 0,6 mol.', '2Al + 6HCl → 2AlCl₃ + 3H₂', 'Tỉ số: Al 0,3 : 2 = 0,15; HCl 0,6 : 6 = 0,1. HCl nhỏ hơn → HCl hết, Al dư.', 'Al phản ứng = 0,6 × 2 : 6 = 0,2 mol → dư 0,1 mol = 2,7 g.', 'n(H₂) = 0,6 × 3 : 6 = 0,3 mol → V = 0,3 × 24,79 = 7,437 L.']],
+ bai: [
+  ['so', 'Cho 4,8 g Mg phản ứng hết với HCl dư. Tính thể tích H₂ (đkc).', 4.958, 'L', 'n(Mg) = 4,8 : 24. Mg + 2HCl → MgCl₂ + H₂.', 'n(H₂) = n(Mg) = 0,2 mol → V = 0,2 × 24,79 = 4,958 L.'],
+  ['ch', 'Cho 6,5 g Zn vào dung dịch chứa 0,15 mol HCl. Chất nào hết trước?', ['Zn', 'HCl', 'Hai chất vừa hết', 'Không xác định được'], 1, 'Zn + 2HCl → ZnCl₂ + H₂. So 0,1 : 1 với 0,15 : 2.', '0,1 lớn hơn 0,075 nên HCl hết, Zn dư.'],
+  ['so', 'Vẫn bài trên: 6,5 g Zn và 0,15 mol HCl. Số mol Zn còn dư là bao nhiêu?', 0.025, 'mol', 'Zn phản ứng bằng một nửa số mol HCl.', 'Zn phản ứng 0,15 : 2 = 0,075 mol → dư 0,1 − 0,075 = 0,025 mol.'],
+  ['so', 'Cho 5,6 g Fe vào dung dịch chứa 0,25 mol HCl. Số mol HCl còn dư là bao nhiêu?', 0.05, 'mol', 'Fe + 2HCl → FeCl₂ + H₂. 0,1 mol Fe cần bao nhiêu HCl?', '0,1 mol Fe cần 0,2 mol HCl → HCl dư 0,25 − 0,2 = 0,05 mol.'],
+  ['so', 'Trộn dung dịch chứa 0,2 mol CuSO₄ với dung dịch chứa 0,3 mol NaOH. Tính khối lượng kết tủa.', 14.7, 'g', 'CuSO₄ + 2NaOH → Cu(OH)₂ + Na₂SO₄. So 0,2 : 1 với 0,3 : 2.', 'NaOH hết. n(Cu(OH)₂) = 0,3 : 2 = 0,15 mol → 0,15 × 98 = 14,7 g.'],
+  ['so', 'Đốt 5,4 g Al trong bình chứa 9,6 g O₂. Khối lượng O₂ còn dư là bao nhiêu?', 4.8, 'g', '4Al + 3O₂ → 2Al₂O₃. So 0,2 : 4 với 0,3 : 3.', 'Al hết. O₂ phản ứng 0,2 × 3 : 4 = 0,15 mol → dư 0,15 mol = 4,8 g.'],
+  ['so', 'Nung 25 g CaCO₃ với hiệu suất 80%. Tính khối lượng CaO thu được.', 11.2, 'g', 'Tính lí thuyết trước, sau đó nhân 80%.', 'Lí thuyết 0,25 × 56 = 14 g; thực tế 14 × 0,8 = 11,2 g.'],
+  ['so', 'Cần điều chế 5,6 g CaO với hiệu suất 80%. Phải nung bao nhiêu gam CaCO₃?', 12.5, 'g', 'Tính chất đầu cần lấy thì chia cho hiệu suất.', 'Lí thuyết 0,1 mol = 10 g; cần lấy 10 : 0,8 = 12,5 g.']]},
+{t: 'Nồng độ và tính chất phải nhớ', p: 35, u: 'u03', muc: 'Không nhầm mẫu số khi tính C%, thuộc màu kết tủa và phân loại oxide.',
+ hoc: ['C% = m chất tan : m dung dịch × 100%. Mẫu số là dung dịch = chất tan + nước, không phải riêng nước.',
+  'CM = số mol chất tan : số lít dung dịch. Nhớ đổi mL ra lít.',
+  'Màu kết tủa: Fe(OH)₃ nâu đỏ; Fe(OH)₂ trắng xanh, để ngoài không khí hóa nâu đỏ; Cu(OH)₂ xanh lam; Mg(OH)₂ trắng; Al(OH)₃ keo trắng, tan trong NaOH dư; BaSO₄, AgCl, CaCO₃ trắng.',
+  'Oxide có 4 loại: base (CaO, CuO, Fe₂O₃) phản ứng với acid; acid (CO₂, SO₂, SO₃) phản ứng với kiềm; lưỡng tính (Al₂O₃, ZnO) phản ứng với cả hai; trung tính (CO, NO, N₂O) không tạo muối.',
+  'Hai chất không cùng tồn tại trong dung dịch nếu tạo được kết tủa, chất khí hoặc nước.'],
+ mau: ['Hòa tan 10 g NaOH vào 190 g nước được dung dịch A. Nhỏ A vào dung dịch FeCl₃ thì thấy gì? Tính C% của A.', ['m dung dịch = 10 + 190 = 200 g → C% = 10 : 200 = 5% (không lấy 10 : 190).', 'FeCl₃ + 3NaOH → Fe(OH)₃ + 3NaCl: có kết tủa nâu đỏ.']],
+ bai: [
+  ['so', 'Hòa tan 15 g NaCl vào 135 g nước. Tính C%.', 10, '%', 'Khối lượng dung dịch = 15 + 135.', '15 : 150 × 100% = 10%.'],
+  ['so', 'Trong 200 g dung dịch NaOH 8% có bao nhiêu gam NaOH?', 16, 'g', 'm chất tan = m dung dịch × C%.', '200 × 8% = 16 g.'],
+  ['so', 'Hòa tan 4 g NaOH thành 200 mL dung dịch. Tính CM.', 0.5, 'M', 'Đổi 4 g ra mol và 200 mL ra lít.', '0,1 mol : 0,2 L = 0,5 M.'],
+  ['ch', 'Nhỏ dung dịch NaOH vào dung dịch CuSO₄, hiện tượng là', ['Kết tủa trắng', 'Kết tủa nâu đỏ', 'Kết tủa xanh lam', 'Có khí mùi khai'], 2, 'Kết tủa là Cu(OH)₂.', 'CuSO₄ + 2NaOH → Cu(OH)₂ (xanh lam) + Na₂SO₄.'],
+  ['ch', 'Kết tủa nào tan được trong NaOH dư?', ['Mg(OH)₂', 'Fe(OH)₃', 'Al(OH)₃', 'Cu(OH)₂'], 2, 'Tìm hydroxide lưỡng tính.', 'Al(OH)₃ + NaOH → NaAlO₂ + 2H₂O.'],
+  ['ch', 'Dãy gồm các oxide đều phản ứng với dung dịch NaOH là', ['CO, NO, CO₂', 'CuO, Fe₂O₃, SO₂', 'MgO, CaO, SO₃', 'CO₂, SO₂, Al₂O₃'], 3, 'Chỉ oxide acid và oxide lưỡng tính phản ứng với kiềm.', 'CO, NO trung tính; CuO, Fe₂O₃, MgO là oxide base, không phản ứng với NaOH.'],
+  ['ch', 'Cặp chất không cùng tồn tại trong một dung dịch là', ['KCl và NaNO₃', 'Na₂CO₃ và HCl', 'K₂SO₄ và NaCl', 'MgCl₂ và KNO₃'], 1, 'Tìm cặp tạo kết tủa, khí hoặc nước.', 'Na₂CO₃ + 2HCl → 2NaCl + CO₂ + H₂O (có khí).'],
+  ['ch', 'Nhỏ dung dịch BaCl₂ vào dung dịch nào sau đây thì có kết tủa trắng?', ['NaNO₃', 'K₂SO₄', 'KCl', 'NaOH'], 1, 'Nhớ kết tủa trắng BaSO₄.', 'BaCl₂ + K₂SO₄ → BaSO₄ + 2KCl.']]},
+{t: 'CO₂ với dung dịch kiềm', p: 50, u: 'u13', muc: 'Nhìn tỉ lệ mol là biết tạo muối nào, tính được kết tủa khi CO₂ dư một phần.',
+ hoc: ['Có hai phản ứng: CO₂ + 2NaOH → Na₂CO₃ + H₂O và CO₂ + NaOH → NaHCO₃. Tạo muối nào là do tỉ lệ mol.',
+  'Đặt T = n(NaOH) : n(CO₂). T ≤ 1: chỉ NaHCO₃. T ≥ 2: chỉ Na₂CO₃. T nằm giữa 1 và 2: có cả hai muối.',
+  'Khi có hai muối, gọi x mol Na₂CO₃, y mol NaHCO₃. Bảo toàn C: x + y = n(CO₂). Bảo toàn Na: 2x + y = n(NaOH). Lấy hai phương trình trừ nhau: x = n(NaOH) − n(CO₂).',
+  'Với Ca(OH)₂: ban đầu có kết tủa CaCO₃; CO₂ dư thì kết tủa tan thành Ca(HCO₃)₂.',
+  'So n(CO₂) với n(Ca(OH)₂). CO₂ ít hơn hoặc bằng: n kết tủa = n(CO₂). CO₂ nhiều hơn nhưng chưa gấp đôi: n kết tủa = 2n(Ca(OH)₂) − n(CO₂).',
+  'Biết số mol kết tủa nhỏ hơn số mol Ca(OH)₂ thì có hai đáp số cho CO₂.'],
+ mau: ['Sục 0,2 mol CO₂ vào dung dịch chứa 0,3 mol NaOH. Tính số mol từng muối.', ['T = 0,3 : 0,2 = 1,5, nằm giữa 1 và 2 → có hai muối.', 'x + y = 0,2 và 2x + y = 0,3.', 'Trừ hai vế: x = 0,1 mol Na₂CO₃; y = 0,2 − 0,1 = 0,1 mol NaHCO₃.', 'Kiểm tra: Na có 2 × 0,1 + 0,1 = 0,3. Đúng.']],
+ bai: [
+  ['ch', 'Sục 0,1 mol CO₂ vào dung dịch chứa 0,25 mol NaOH. Dung dịch sau phản ứng chứa', ['Chỉ NaHCO₃', 'Na₂CO₃ và NaHCO₃', 'Na₂CO₃ và NaOH dư', 'NaHCO₃ và NaOH dư'], 2, 'T = 0,25 : 0,1.', 'T = 2,5 lớn hơn 2 → chỉ tạo Na₂CO₃, NaOH còn dư 0,05 mol.'],
+  ['ch', 'Sục 0,2 mol CO₂ vào dung dịch chứa 0,15 mol NaOH. Muối thu được là', ['Chỉ NaHCO₃', 'Chỉ Na₂CO₃', 'Hai muối', 'Không có muối'], 0, 'T = 0,15 : 0,2.', 'T = 0,75 nhỏ hơn 1 → chỉ tạo NaHCO₃, CO₂ dư.'],
+  ['so', 'Sục 0,25 mol CO₂ vào dung dịch chứa 0,4 mol NaOH. Tính số mol Na₂CO₃.', 0.15, 'mol', 'T = 1,6 → hai muối. x = n(NaOH) − n(CO₂).', 'x = 0,4 − 0,25 = 0,15 mol.'],
+  ['so', 'Vẫn bài trên: 0,25 mol CO₂ và 0,4 mol NaOH. Tính số mol NaHCO₃.', 0.1, 'mol', 'Bảo toàn C: x + y = 0,25.', 'y = 0,25 − 0,15 = 0,1 mol.'],
+  ['so', 'Sục 0,15 mol CO₂ vào dung dịch chứa 0,2 mol Ca(OH)₂. Tính khối lượng kết tủa.', 15, 'g', 'CO₂ ít hơn Ca(OH)₂.', 'n kết tủa = 0,15 mol → 15 g.'],
+  ['so', 'Sục 0,35 mol CO₂ vào dung dịch chứa 0,2 mol Ca(OH)₂. Tính khối lượng kết tủa.', 5, 'g', 'CO₂ nhiều hơn 0,2 nhưng chưa tới 0,4.', 'n kết tủa = 2 × 0,2 − 0,35 = 0,05 mol → 5 g.'],
+  ['so', 'Sục CO₂ vào dung dịch chứa 0,1 mol Ca(OH)₂ thu được 4 g kết tủa. Số mol CO₂ nhỏ nhất là bao nhiêu?', 0.04, 'mol', 'Trường hợp CO₂ thiếu.', 'n kết tủa = 0,04 mol → n(CO₂) = 0,04 mol.'],
+  ['so', 'Vẫn bài trên: 0,1 mol Ca(OH)₂ và 4 g kết tủa. Số mol CO₂ lớn nhất là bao nhiêu?', 0.16, 'mol', 'n(CO₂) = 2n(Ca(OH)₂) − n kết tủa.', '0,2 − 0,04 = 0,16 mol.']]}
+];
+// 16 câu mới của bài kiểm tra lại, nối vào sau 10 câu sẵn có của học phần
+const KTL = [
+['u02', ['Hệ số cân bằng của Fe₃O₄ + H₂ → Fe + H₂O lần lượt là', ['1, 4, 3, 4', '1, 2, 3, 2', '1, 4, 1, 4', '3, 4, 3, 4'], 0, 'Oxide có 4 O → 4H₂, tạo 4H₂O; 3 Fe. Fe₃O₄ + 4H₂ → 3Fe + 4H₂O.']],
+['u02', ['Tổng các hệ số (số nguyên tối giản) khi cân bằng Al + CuCl₂ → AlCl₃ + Cu là', ['10', '4', '7', '8'], 0, '2Al + 3CuCl₂ → 2AlCl₃ + 3Cu; tổng 2 + 3 + 2 + 3 = 10.']],
+['u02', ['Cho 4,8 g Mg vào dung dịch chứa 0,3 mol HCl. Kết luận đúng là', ['Mg dư 0,05 mol', 'HCl dư 0,1 mol', 'Phản ứng vừa đủ', 'Mg dư 0,1 mol'], 0, 'Mg + 2HCl → MgCl₂ + H₂. 0,3 mol HCl chỉ phản ứng với 0,15 mol Mg → Mg dư 0,05 mol.']],
+['u02', ['Cho 5,4 g Al vào dung dịch chứa 0,15 mol H₂SO₄ loãng. Thể tích H₂ (đkc) thu được là', ['3,7185 L', '7,437 L', '4,958 L', '2,479 L'], 0, '2Al + 3H₂SO₄ → Al₂(SO₄)₃ + 3H₂. So 0,2 : 2 với 0,15 : 3 → acid hết. n(H₂) = 0,15 mol → 3,7185 L.']],
+['u02', ['Trộn dung dịch chứa 0,1 mol FeCl₃ với dung dịch chứa 0,24 mol NaOH. Khối lượng kết tủa là', ['8,56 g', '10,7 g', '25,68 g', '12,84 g'], 0, 'FeCl₃ + 3NaOH → Fe(OH)₃ + 3NaCl. NaOH hết → 0,08 mol Fe(OH)₃ = 8,56 g.']],
+['u02', ['Nung 50 g CaCO₃ thu được 21 g CaO. Hiệu suất phản ứng là', ['75%', '42%', '80%', '84%'], 0, 'Lí thuyết 0,5 × 56 = 28 g; H = 21 : 28 = 75%.']],
+['u03', ['Hòa tan 30 g đường vào 120 g nước. Nồng độ phần trăm của dung dịch là', ['20%', '25%', '15%', '30%'], 0, '30 : (30 + 120) × 100% = 20%.']],
+['u03', ['Thêm 100 g nước vào 100 g dung dịch NaCl 10%. Nồng độ mới là', ['5%', '10%', '2,5%', '9,1%'], 0, 'Chất tan vẫn 10 g, dung dịch 200 g → 5%.']],
+['u03', ['Hòa tan 8 g NaOH thành 250 mL dung dịch. Nồng độ mol là', ['0,8 M', '0,2 M', '0,032 M', '0,5 M'], 0, '0,2 mol : 0,25 L = 0,8 M.']],
+['u05', ['Oxide phản ứng được với cả dung dịch HCl và dung dịch NaOH là', ['Al₂O₃', 'CO', 'SO₂', 'CuO'], 0, 'Al₂O₃ là oxide lưỡng tính.']],
+['u07', ['Nhỏ NaOH vào dung dịch X thấy kết tủa trắng xanh, để ngoài không khí chuyển dần sang nâu đỏ. X chứa', ['FeCl₂', 'FeCl₃', 'MgCl₂', 'CuCl₂'], 0, 'Fe(OH)₂ trắng xanh bị oxi hóa thành Fe(OH)₃ nâu đỏ.']],
+['u08', ['Cặp chất cùng tồn tại được trong một dung dịch là', ['K₂SO₄ và NaNO₃', 'AgNO₃ và NaCl', 'Na₂CO₃ và HCl', 'Ba(NO₃)₂ và K₂SO₄'], 0, 'Ba cặp còn lại tạo AgCl, khí CO₂ và BaSO₄.']],
+['u13', ['Sục 0,2 mol CO₂ vào dung dịch chứa 0,5 mol NaOH. Dung dịch thu được chứa', ['Na₂CO₃ và NaOH dư', 'Chỉ NaHCO₃', 'Na₂CO₃ và NaHCO₃', 'NaHCO₃ và NaOH dư'], 0, 'T = 2,5 lớn hơn 2 → Na₂CO₃, NaOH dư 0,1 mol.']],
+['u13', ['Sục 0,3 mol CO₂ vào dung dịch chứa 0,4 mol NaOH. Số mol Na₂CO₃ là', ['0,1 mol', '0,2 mol', '0,3 mol', '0,15 mol'], 0, 'x + y = 0,3; 2x + y = 0,4 → x = 0,1.']],
+['u13', ['Sục 0,25 mol CO₂ vào dung dịch chứa 0,2 mol Ca(OH)₂. Khối lượng kết tủa là', ['15 g', '20 g', '25 g', '5 g'], 0, 'n kết tủa = 0,4 − 0,25 = 0,15 mol = 15 g.']],
+['u13', ['Sục CO₂ vào dung dịch chứa 0,2 mol Ca(OH)₂ thu được 10 g kết tủa. Số mol CO₂ đã dùng là', ['0,1 hoặc 0,3 mol', 'Chỉ 0,1 mol', 'Chỉ 0,2 mol', '0,1 hoặc 0,2 mol'], 0, 'CO₂ thiếu: 0,1 mol. Kết tủa tan một phần: 0,4 − 0,1 = 0,3 mol.']]
+];
+const KTLV = KTL.map(([u, q]) => { const x = unitById(u); x.q.push(q); return [u, x.q.length - 1]; });
+const NHOM = [['Phương trình, chất dư, hiệu suất', ['u02'], [0, 1]], ['Dung dịch và tính chất phải nhớ', ['u03', 'u05', 'u07', 'u08'], [2]], ['CO₂ với dung dịch kiềm', ['u13'], [3]]];
+const vaD = i => (S.va || {})[i], vaXong = () => VA.filter((_, i) => vaD(i) && vaD(i).p >= 70).length;
+const vaThe = () => { if (!S.dv && !S.va) return ''; const k = S.tests.ktlai, n = vaXong(); if (k && k.sc >= 8) return ''; return `<div class="card" style="margin-top:18px"><h3>Học bù sau bài đầu vào</h3><p>4 buổi ngắn, mỗi buổi học rồi luyện ngay, sau đó làm bài kiểm tra lại 30 phút với câu hỏi mới.${n ? ` Đã đạt ${n}/4 buổi.` : ''}${k ? ` Kiểm tra lại gần nhất: ${num(k.sc, 2)}/10.` : ''}</p><div class="row"><a href="#va${n < 4 ? '-' + VA.findIndex((_, i) => !(vaD(i) && vaD(i).p >= 70)) : ''}"><button>${n ? 'Học tiếp' : 'Vào học buổi 1'}</button></a><a href="#va"><button class="s">Xem cả 4 buổi</button></a></div></div>`; };
+V.va = () => { const k = S.tests.ktlai, dv = S.tests.dauvao; return `<p class="sm"><a href="#home">← Trang chủ</a></p><h2>Học bù sau bài đầu vào</h2><p class="mut">Mỗi buổi: đọc cách làm, xem một bài mẫu, rồi tự luyện. Làm ra giấy trước, sau đó mới ghi đáp số. Đạt từ 70% số câu đúng ngay lần đầu thì sang buổi sau.</p>
+  ${VA.map((b, i) => { const d = vaD(i), ok = d && d.p >= 70; return `<div class="card"><h3>Buổi ${i + 1}: ${esc(b.t)}</h3><p>${esc(b.muc)}</p><p class="sm mut">Khoảng ${b.p} phút · ${b.bai.length} bài luyện${d ? ` · lần tốt nhất ${d.p}%` : ''}</p><div class="row"><a href="#va-${i}"><button class="${ok ? 's' : ''}">${ok ? 'Đã đạt, học lại' : d ? 'Luyện lại' : 'Vào học'}</button></a></div></div>`; }).join('')}
+  <div class="card"><h3>Kiểm tra lại</h3><p>16 câu mới, 30 phút, đúng những phần đã sai ở bài đầu vào. Nên làm sau khi đạt cả 4 buổi và nghỉ ít nhất một ngày, để biết con nhớ thật.</p>${dv ? `<p class="sm mut">Bài đầu vào: ${num(dv.sc, 2)}/10.${k ? ` Kiểm tra lại: ${num(k.sc, 2)}/10.` : ''}</p>` : ''}<div class="row"><a href="#thi-ktlai"><button class="${vaXong() < 4 ? 's' : ''}">${k ? 'Làm lại bài kiểm tra' : 'Làm bài kiểm tra lại'}</button></a></div></div>`; };
+const tachPT = p => p.split(' → ').map(v => v.split(' + ').map(x => { const m = x.match(/^(\d*)(.+)$/); return [+m[1] || 1, m[2]]; }));
+function vaView(i) {
+  const b = VA[i]; if (!b) return V.va();
+  return `<p class="sm"><a href="#va">← 4 buổi học bù</a></p><h2>Buổi ${i + 1}: ${esc(b.t)}</h2><p class="mut">${esc(b.muc)} Khoảng ${b.p} phút.</p>
+  <div class="card"><h3>1. Học cách làm</h3><ul class="th">${b.hoc.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>2. Xem bài mẫu</h3><p><b>${esc(b.mau[0])}</b></p><p class="sm mut">Che lời giải, thử tự làm ra giấy trong 3 phút rồi mở từng bước.</p><ol class="th" id="vam">${b.mau[1].map(x => `<li hidden>${esc(x)}</li>`).join('')}</ol><div class="row"><button class="s" id="vab">Mở bước 1</button></div></div>
+  <div class="card"><h3>3. Tự luyện</h3><p class="sm mut">Sai lần đầu sẽ có gợi ý, sai lần hai mới hiện lời giải. Điểm tính theo số câu đúng ngay lần đầu.</p>
+  ${b.bai.map((x, j) => `<div class="q" data-va="${j}"><b>Bài ${j + 1}.</b> ${x[0] === 'cb' ? 'Điền hệ số (hệ số 1 thì ghi 1):' : esc(x[1])}
+  ${x[0] === 'cb' ? `<div class="row cbr" style="gap:6px;margin-top:8px">${(n => tachPT(x[1]).map(v => v.map(c => `<span style="white-space:nowrap"><input class="cbi" inputmode="numeric" autocomplete="off" aria-label="Hệ số của ${esc(c[1])}" data-h="${n++}" style="width:52px;text-align:center"> ${esc(c[1])}</span>`).join('<span>+</span>')).join('<span>→</span>'))(0)}</div>`
+    : x[0] === 'so' ? `<div class="row" style="margin-top:8px"><input inputmode="decimal" autocomplete="off" aria-label="Đáp số bài ${j + 1}" style="width:130px"><span>${esc(x[3])}</span></div>`
+    : `<div>${x[2].map((o, n) => `<button class="opt" data-n="${n}">${'ABCD'[n]}. ${esc(o)}</button>`).join('')}</div>`}
+  <div class="row" style="margin-top:8px"><button class="s" data-kt>Kiểm tra</button></div><div class="gt" role="status" hidden></div></div>`).join('')}
+  <div id="vakq" role="status"></div></div>`;
+}
+function vaBind(i) {
+  const b = VA[i]; if (!b) return;
+  let m = 0; const L = [...document.querySelectorAll('#vam li')]; $('#vab').onclick = e => { L[m++].hidden = false; if (m >= L.length) e.target.hidden = true; else e.target.textContent = `Mở bước ${m + 1}`; };
+  const kq = {};
+  document.querySelectorAll('[data-va]').forEach(Q => {
+    const j = +Q.dataset.va, x = b.bai[j], G = Q.querySelector('.gt'), B = Q.querySelector('[data-kt]'); let chon = null, lan = 0;
+    Q.querySelectorAll('.opt').forEach(o => o.onclick = () => { if (B.disabled) return; chon = +o.dataset.n; Q.querySelectorAll('.opt').forEach(y => y.classList.toggle('sel', y === o)); });
+    const goi = x[x.length - 2], giai = x[x.length - 1], bao = (c, t) => { G.hidden = false; G.className = 'gt ' + c; G.textContent = t; };
+    B.onclick = () => {
+      let ok = false, them = '';
+      if (x[0] === 'cb') { const v = [...Q.querySelectorAll('.cbi')].map(e => e.value.trim()); if (v.some(t => !t)) return bao('', 'Điền đủ các ô rồi kiểm tra.'); const h = tachPT(x[1]).flat().map(c => c[0]), k = +v[0] / h[0]; ok = k > 0 && v.every((t, n) => Math.abs(+t - h[n] * k) < 1e-9); if (ok && k !== 1) { ok = false; them = 'Tỉ lệ đúng rồi, hãy rút gọn về số nguyên nhỏ nhất. '; if (k !== 1) return bao('', them.trim()); } }
+      else if (x[0] === 'so') { const t = Q.querySelector('input').value; if (!t.trim()) return bao('', 'Ghi đáp số rồi kiểm tra.'); ok = gan(t, x[2], 0.006); }
+      else { if (chon === null) return bao('', 'Chọn một đáp án rồi kiểm tra.'); ok = chon === x[3]; }
+      lan++;
+      if (!ok && lan === 1) { kq[j] = 0; return bao('sai', 'Chưa đúng. Gợi ý: ' + goi); }
+      if (lan === 1) kq[j] = 1; else kq[j] = kq[j] || 0;
+      const ds = x[0] === 'cb' ? x[1] + '. ' : x[0] === 'so' ? `Đáp số ${num(x[2], 4)} ${x[3]}. ` : `Đáp án ${'ABCD'[x[3]]}. `;
+      bao(ok ? 'dung' : 'sai', (ok ? 'Đúng. ' : 'Chưa đúng. ' + ds) + giai); B.disabled = true; Q.querySelectorAll('input').forEach(e => { e.disabled = true; }); if (x[0] === 'ch') Q.querySelectorAll('.opt').forEach(o => { if (+o.dataset.n === x[3]) o.classList.add('right'); else if (+o.dataset.n === chon) o.classList.add('wrong'); }); B.dataset.xong = 1;
+      if (document.querySelectorAll('[data-kt][data-xong]').length === b.bai.length) {
+        const d = Object.values(kq).reduce((a, y) => a + y, 0), p = Math.round(d / b.bai.length * 100), cu = vaD(i); S.va = S.va || {}; S.va[i] = {p: Math.max(p, cu ? cu.p : 0), d: today(), n: (cu ? cu.n : 0) + 1, sai: Object.keys(kq).filter(y => !kq[y]).map(Number)}; markDay();
+        const s = S.va[i].sai.map(y => y + 1);
+        $('#vakq').innerHTML = `<div class="note" style="margin-top:14px"><b>Đúng ngay lần đầu ${d}/${b.bai.length} (${p}%).</b> ${p >= 70 ? 'Đạt buổi này.' : 'Chưa đạt 70%. Đọc lại phần 1, nghỉ một lát rồi luyện lại.'}${s.length ? ' Ghi lại vào vở bài ' + s.join(', ') + '.' : ''}</div><div class="row" style="margin-top:12px">${p >= 70 ? (i < 3 ? `<a href="#va-${i + 1}"><button>Sang buổi ${i + 2}</button></a>` : '<a href="#va"><button>Về trang 4 buổi</button></a>') : ''}<button class="s" id="vall">Luyện lại buổi này</button></div>`; $('#vall').onclick = () => route();
+      }
+    };
+  });
+}
+// bảng so sánh sau bài kiểm tra lại
+function ktlaiKQ(mcq, dung) {
+  const o = {}; mcq.forEach((it, i) => { (o[it.uid] = o[it.uid] || []).push(dung[i]); }); const dv = S.dv && S.dv.per;
+  const H = NHOM.map(([t, us, b]) => { const a = us.flatMap(u => o[u] || []), d = a.filter(Boolean).length, p = Math.round(d / a.length * 100), c = dv ? Math.round(us.reduce((s, u) => s + (dv[u] || 0), 0) / us.length) : null; return {t, d, n: a.length, p, c, b}; });
+  const y = H.filter(h => h.p < 75);
+  return `<h3>So với bài đầu vào</h3><div class="scroll"><table class="tt"><tr><th>Phần</th><th>Đầu vào</th><th>Lần này</th></tr>${H.map(h => `<tr><td style="text-align:left">${esc(h.t)}</td><td>${h.c == null ? '–' : h.c + '%'}</td><td><b>${h.p}%</b> (${h.d}/${h.n})</td></tr>`).join('')}</table></div><p>${y.length ? 'Cần học lại: ' + y.map(h => h.b.map(b => `<a href="#va-${b}">buổi ${b + 1}</a>`).join(', ')).join('; ') + '. Nghỉ một ngày rồi kiểm tra lại.' : 'Cả ba phần đều đạt từ 75%. Học tiếp theo lộ trình.'}</p>`;
+}
+
 // ================= ĐỀ THẬT =================
 const daucau = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
 let timDe = '';
@@ -2244,7 +2392,7 @@ function realBind(id) {
 
 // ================= ĐÁNH GIÁ =================
 function streak() { let n = 0, d = today(); if (!S.days.includes(d)) d = addD(d, -1); while (S.days.includes(d)) { n++; d = addD(d, -1); } return n; }
-function predict() { const ts = Object.values(S.tests).filter(x => x.id !== 'dauvao').sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 3); if (!ts.length) return null; return {v: ts.reduce((a, x) => a + x.sc, 0) / ts.length, n: ts.length}; }
+function predict() { const ts = Object.values(S.tests).filter(x => x.id !== 'dauvao' && x.id !== 'ktlai').sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 3); if (!ts.length) return null; return {v: ts.reduce((a, x) => a + x.sc, 0) / ts.length, n: ts.length}; }
 function report() {
   const w = curWeek(), d7 = [...Array(7)].map((_, i) => addD(today(), -i)).filter(d => S.days.includes(d)).length;
   const done = U.filter(u => status(u.id) === 2).length;
@@ -2376,6 +2524,7 @@ function route() {
   else if (h.startsWith('lab')) { const t = LABCU[h.slice(4)] || h.slice(4); html = labView(t); bind = () => { const L = document.querySelector('.tabs a.ok'); if (L) L.scrollIntoView({block: 'nearest', inline: 'center'}); if (LABS.includes(t)) LAB[t].bind(); }; nav = 'lab'; }
   else if (h.startsWith('thi-r') && isReal(h.slice(4))) { html = realView(h.slice(4)); bind = () => realBind(h.slice(4)); nav = REAL[+h.slice(5)].thu ? 'thi' : 'de-that'; }
   else if (h.startsWith('thi-')) { html = testView(h.slice(4)); bind = () => testBind(h.slice(4)); nav = 'thi'; }
+  else if (/^va-\d$/.test(h)) { html = vaView(+h.slice(3)); bind = () => vaBind(+h.slice(3)); nav = 'home'; }
   else if (V[h]) { html = V[h](); bind = V[h].on; }
   else { html = V.home(); bind = V.home.on; nav = 'home'; }
   $('#nav').innerHTML = NAV.map(n => `<a href="#${n[0]}" class="${n[0] === nav ? 'on' : ''}">${n[1]}</a>`).join('');
