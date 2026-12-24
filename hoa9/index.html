@@ -1032,7 +1032,7 @@ const logo = w => `<img src="logo.webp" width="${w}" alt="Mầm Xanh Tri Thức,
 $('#logo-hd').innerHTML = logo(112);
 
 // ---- điều hướng ----
-const NAV = [['home','Trang chủ'],['lo-trinh','Lộ trình'],['hoc','Học phần'],['lab','Phòng thí nghiệm'],['the','Thẻ nhớ'],['thi','Luyện thi'],['de-that','Đề thật'],['danh-gia','Đánh giá'],['in','In phiếu'],['ho-so','Hồ sơ']];
+const NAV = [['home','Trang chủ'],['hk1','Học kì 1'],['lo-trinh','Lộ trình'],['hoc','Học phần'],['lab','Phòng thí nghiệm'],['the','Thẻ nhớ'],['thi','Luyện thi'],['de-that','Đề thật'],['danh-gia','Đánh giá'],['in','In phiếu'],['ho-so','Hồ sơ']];
 const unitById = id => U.find(u => u.id === id);
 const unitsOfWeek = w => U.filter(u => u.w === w);
 const best = id => S.quiz[id];
@@ -1097,6 +1097,7 @@ function buildTest(id) {
     const ids = ['u01','u02','u03','u05','u06','u07','u08','u11','u13','u22','u24','u26'];
     return {id, t: 'Bài kiểm tra đầu vào', min: 45, mcq: ids.flatMap(x => [qItem(unitById(x), 0), qItem(unitById(x), 1)]), mp: 10 / 24, ess: []};
   }
+  if (/^hk\d$/.test(id)) return {id, t: 'Thi thử học kì 1, đề ' + id[2], min: 45, mcq: [], mp: 0, ess: []};
   if (id === 'ktlai') return {id, t: 'Kiểm tra lại sau học bù', min: 30, mcq: KTLV.map(([u, q]) => qItem(unitById(u), q)), mp: 10 / 16, ess: []};
   if (/^cd[123]$/.test(id)) {
     const r = rng(id.charCodeAt(2) * 97);
@@ -1142,6 +1143,7 @@ V.home = () => {
   <div><b>${due}</b><span class="sm">thẻ cần ôn</span></div><div><b>${streak()}</b><span class="sm">ngày học liên tiếp</span></div><div><b>${pred ? pred.v.toFixed(1) : '–'}</b><span class="sm">điểm dự đoán</span></div></div>
   <div class="row" style="margin-top:12px"><a href="#the"><button>Ôn thẻ nhớ</button></a><a href="#lab"><button class="s">Vào phòng thí nghiệm</button></a></div>
   ${tests[0] ? `<p class="sm mut">Đề gần nhất: ${esc(testName(tests[0].id))} — ${tests[0].sc.toFixed(2)}/10</p>` : `<p class="sm mut">Chưa làm đề nào. Bắt đầu bằng bài kiểm tra đầu vào.</p>`}</div></div>
+  ${hkThe()}
   ${vaThe()}
   <h2 style="margin-top:26px">Bảng tuần hoàn học phần</h2>${ptable()}
   <div class="card" style="margin-top:20px"><h3>Nhịp học một tuần</h3><div class="scroll"><table class="tt">${RHYTHM.map(r => `<tr><td style="text-align:left"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td style="text-align:left">${esc(r[2])}</td></tr>`).join('')}</table></div></div>`;
@@ -2352,6 +2354,206 @@ function ktlaiKQ(mcq, dung) {
   return `<h3>So với bài đầu vào</h3><div class="scroll"><table class="tt"><tr><th>Phần</th><th>Đầu vào</th><th>Lần này</th></tr>${H.map(h => `<tr><td style="text-align:left">${esc(h.t)}</td><td>${h.c == null ? '–' : h.c + '%'}</td><td><b>${h.p}%</b> (${h.d}/${h.n})</td></tr>`).join('')}</table></div><p>${y.length ? 'Cần học lại: ' + y.map(h => h.b.map(b => `<a href="#va-${b}">buổi ${b + 1}</a>`).join(', ')).join('; ') + '. Nghỉ một ngày rồi kiểm tra lại.' : 'Cả ba phần đều đạt từ 75%. Học tiếp theo lộ trình.'}</p>`;
 }
 
+// ================= HỌC KÌ 1: KHTN 9, mạch Chất và sự biến đổi chất (câu hỏi do app soạn) =================
+// mỗi câu: [đề, [đúng, sai, sai, sai], giải thích]; vị trí đáp án được trộn khi hiện
+const HK = [
+{t: 'Tính chất chung của kim loại', b: 18, n: ['Tính chất vật lí: ánh kim, dẻo, dẫn điện, dẫn nhiệt. Dẫn điện tốt nhất là Ag, rồi Cu, Au, Al, Fe. Hg ở thể lỏng; W nóng chảy cao nhất.', 'Với oxygen tạo oxide: 4Al + 3O₂ → 2Al₂O₃; 3Fe + 2O₂ → Fe₃O₄. Ag, Au không phản ứng với oxygen.', 'Với phi kim khác tạo muối: 2Fe + 3Cl₂ → 2FeCl₃ (sắt hóa trị III); Fe + S → FeS (sắt hóa trị II).', 'Với nước: K, Na, Ca phản ứng ở điều kiện thường tạo hydroxide và H₂. Zn, Fe phản ứng với hơi nước nóng tạo oxide và H₂.', 'Với HCl, H₂SO₄ loãng: kim loại đứng trước H tạo muối và H₂. Fe tạo muối sắt(II).', 'Với dung dịch muối: kim loại mạnh đẩy kim loại yếu: Fe + CuSO₄ → FeSO₄ + Cu.'], q: [
+  ['Người ta dùng đồng làm lõi dây điện chủ yếu vì đồng', ['dẫn điện tốt và dẻo', 'nhẹ và rẻ nhất', 'có nhiệt độ nóng chảy cao nhất', 'không phản ứng với chất nào'], 'Đồng dẫn điện tốt (chỉ sau bạc) và dễ kéo sợi.'],
+  ['Kim loại nào ở thể lỏng ở điều kiện thường?', ['Thủy ngân (Hg)', 'Nhôm (Al)', 'Vonfram (W)', 'Chì (Pb)'], 'Hg là kim loại duy nhất ở thể lỏng ở điều kiện thường, dùng trong nhiệt kế.'],
+  ['Đốt dây sắt nóng đỏ trong bình khí chlorine, sản phẩm là', ['FeCl₃', 'FeCl₂', 'Fe₃O₄', 'FeCl₄'], '2Fe + 3Cl₂ → 2FeCl₃, khói màu nâu đỏ. Chlorine đưa sắt lên hóa trị III.'],
+  ['Kim loại phản ứng với nước ở điều kiện thường là', ['Ca', 'Zn', 'Fe', 'Cu'], 'Ca + 2H₂O → Ca(OH)₂ + H₂. Zn, Fe chỉ phản ứng với hơi nước nóng.'],
+  ['Cho Fe vào dung dịch HCl, muối thu được là', ['FeCl₂', 'FeCl₃', 'Fe₂Cl₃', 'FeCl'], 'Fe + 2HCl → FeCl₂ + H₂.'],
+  ['Cho hơi nước đi qua kẽm nung nóng, sản phẩm là', ['ZnO và H₂', 'Zn(OH)₂ và H₂', 'ZnO và O₂', 'ZnH₂ và O₂'], 'Zn + H₂O (hơi) → ZnO + H₂. Phản ứng với hơi nước tạo oxide, không tạo hydroxide.'],
+  ['Ngâm đinh sắt sạch trong dung dịch CuSO₄ một thời gian, hiện tượng là', ['có lớp chất rắn màu đỏ bám vào đinh, màu xanh nhạt dần', 'có khí không màu thoát ra', 'có kết tủa xanh lam', 'không có hiện tượng gì'], 'Fe + CuSO₄ → FeSO₄ + Cu. Đồng màu đỏ bám vào đinh sắt.'],
+  ['Cho 2,4 g Mg phản ứng hết với dung dịch HCl dư. Thể tích H₂ (đkc) là', ['2,479 L', '2,24 L', '4,958 L', '1,2395 L'], 'n(Mg) = 0,1 mol = n(H₂) → V = 0,1 × 24,79 = 2,479 L.']]},
+{t: 'Dãy hoạt động hóa học', b: 19, n: ['Dãy hoạt động: K, Na, Ca, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au. Từ trái sang phải mức độ hoạt động giảm dần.', 'K, Na, Ca phản ứng với nước ở điều kiện thường.', 'Kim loại đứng trước H phản ứng với HCl, H₂SO₄ loãng giải phóng H₂. Cu, Ag, Au không phản ứng.', 'Kim loại đứng trước đẩy được kim loại đứng sau ra khỏi dung dịch muối, trừ K, Na, Ca vì chúng phản ứng với nước trước.', 'So sánh hai kim loại: xem chất nào đẩy được chất nào, hoặc chất nào phản ứng với acid mạnh hơn.'], q: [
+  ['Dãy nào xếp theo chiều mức độ hoạt động hóa học giảm dần?', ['K, Mg, Fe, Cu', 'Cu, Fe, Mg, K', 'Mg, K, Fe, Cu', 'K, Fe, Mg, Cu'], 'Theo dãy hoạt động: K, Na, Ca, Mg, Al, Zn, Fe, Pb, H, Cu, Ag, Au.'],
+  ['Kim loại không phản ứng với dung dịch H₂SO₄ loãng là', ['Cu', 'Zn', 'Al', 'Mg'], 'Cu đứng sau H.'],
+  ['Kim loại đẩy được Cu ra khỏi dung dịch CuSO₄ là', ['Zn', 'Ag', 'Au', 'Na'], 'Zn đứng trước Cu. Na phản ứng với nước trước nên không thu được Cu.'],
+  ['Phản ứng nào không xảy ra?', ['Ag + dung dịch CuSO₄', 'Fe + dung dịch AgNO₃', 'Mg + dung dịch FeSO₄', 'Cu + dung dịch AgNO₃'], 'Ag đứng sau Cu nên không đẩy được Cu.'],
+  ['X đẩy được Y ra khỏi dung dịch muối; Y phản ứng với HCl; Z không phản ứng với HCl. Thứ tự hoạt động giảm dần là', ['X, Y, Z', 'Y, X, Z', 'Z, Y, X', 'X, Z, Y'], 'X mạnh hơn Y; Y đứng trước H còn Z đứng sau H.'],
+  ['Trong các kim loại Na, Mg, Al, Fe, Cu, Ag, số kim loại phản ứng được với dung dịch HCl là', ['4', '3', '5', '6'], 'Na, Mg, Al, Fe đứng trước H.'],
+  ['Để làm sạch dung dịch ZnSO₄ có lẫn CuSO₄, dùng lượng dư kim loại', ['Zn', 'Fe', 'Cu', 'Mg'], 'Zn + CuSO₄ → ZnSO₄ + Cu, lọc bỏ chất rắn. Dùng Fe hoặc Mg sẽ lẫn muối khác.'],
+  ['Cho 0,1 mol Fe vào dung dịch chứa 0,2 mol AgNO₃. Khối lượng Ag thu được là', ['21,6 g', '10,8 g', '32,4 g', '5,6 g'], 'Fe + 2AgNO₃ → Fe(NO₃)₂ + 2Ag. Vừa đủ → 0,2 mol Ag = 21,6 g.']]},
+{t: 'Tách kim loại và hợp kim', b: 20, n: ['Kim loại hoạt động mạnh (K, Na, Ca, Mg, Al): điện phân nóng chảy. Nhôm: 2Al₂O₃ → 4Al + 3O₂ (điện phân nóng chảy, cryolite).', 'Kim loại trung bình (Zn, Fe, Pb): nhiệt luyện, dùng C hoặc CO khử oxide. Kẽm: 2ZnS + 3O₂ → 2ZnO + 2SO₂; ZnO + C → Zn + CO.', 'Sản xuất gang trong lò cao: C + O₂ → CO₂; CO₂ + C → 2CO; Fe₂O₃ + 3CO → 2Fe + 3CO₂.', 'Hợp kim là vật liệu gồm kim loại cơ bản và một số kim loại khác hoặc phi kim. Thường cứng hơn kim loại thành phần.', 'Gang: sắt với 2–5% carbon, cứng và giòn. Thép: dưới 2% carbon, cứng và đàn hồi. Inox: sắt với Cr, Ni, khó gỉ. Duralumin: nhôm với Cu, Mn, Mg, nhẹ và bền.'], q: [
+  ['Phương pháp dùng để tách nhôm trong công nghiệp là', ['điện phân nóng chảy Al₂O₃', 'dùng CO khử Al₂O₃', 'dùng C khử Al₂O₃', 'điện phân dung dịch AlCl₃'], 'Nhôm hoạt động mạnh, CO và C không khử được Al₂O₃.'],
+  ['Trong lò cao, chất trực tiếp khử Fe₂O₃ thành sắt chủ yếu là', ['CO', 'CO₂', 'O₂', 'CaCO₃'], 'Fe₂O₃ + 3CO → 2Fe + 3CO₂.'],
+  ['Hàm lượng carbon trong thép là', ['dưới 2%', 'từ 2% đến 5%', 'từ 5% đến 10%', 'trên 10%'], 'Thép dưới 2% carbon; gang từ 2% đến 5%.'],
+  ['Hợp kim dùng làm vỏ máy bay vì nhẹ và bền là', ['duralumin', 'gang', 'inox', 'đồng thau'], 'Duralumin là hợp kim của nhôm.'],
+  ['Inox khó bị gỉ là do ngoài sắt còn có', ['chromium và nickel', 'nhiều carbon', 'kẽm và đồng', 'lưu huỳnh và phosphorus'], 'Cr, Ni làm thép không gỉ.'],
+  ['Tách kẽm từ quặng ZnS gồm hai bước theo thứ tự là', ['đốt ZnS trong oxygen, rồi khử ZnO bằng C', 'khử ZnS bằng C, rồi đốt trong oxygen', 'hòa tan ZnS trong nước, rồi điện phân', 'nung ZnS với CaCO₃, rồi lọc'], '2ZnS + 3O₂ → 2ZnO + 2SO₂; ZnO + C → Zn + CO.'],
+  ['Cặp kim loại đều tách được bằng cách dùng CO khử oxide ở nhiệt độ cao là', ['Fe và Cu', 'Al và Mg', 'Na và Fe', 'Ca và Cu'], 'CO chỉ khử oxide của kim loại đứng sau Al.'],
+  ['Khử hoàn toàn 32 g Fe₂O₃ bằng CO dư. Khối lượng sắt thu được là', ['22,4 g', '11,2 g', '16,8 g', '32 g'], 'n(Fe₂O₃) = 0,2 mol → 0,4 mol Fe = 22,4 g.']]},
+{t: 'Phi kim, so sánh với kim loại', b: 21, n: ['Phi kim ở cả ba thể: rắn (C, S), lỏng (Br₂), khí (O₂, Cl₂, N₂). Thường không dẫn điện (trừ than chì), dẫn nhiệt kém.', 'Khi phản ứng, kim loại nhường electron tạo ion dương, phi kim thường nhận electron tạo ion âm.', 'Kim loại với oxygen thường tạo oxide base; phi kim với oxygen thường tạo oxide acid: S + O₂ → SO₂.', 'Ứng dụng: chlorine khử trùng nước, sản xuất chất tẩy; lưu huỳnh lưu hóa cao su, sản xuất H₂SO₄; than hoạt tính lọc nước, khử mùi; than chì làm điện cực, ruột bút chì; kim cương làm mũi khoan, đồ trang sức.'], q: [
+  ['Phi kim nào dẫn được điện?', ['Than chì', 'Lưu huỳnh', 'Phosphorus đỏ', 'Kim cương'], 'Than chì là một dạng của carbon, dẫn điện, dùng làm điện cực.'],
+  ['Chất dùng để khử trùng nước sinh hoạt là', ['chlorine', 'lưu huỳnh', 'nitrogen', 'than chì'], 'Chlorine diệt vi khuẩn trong nước.'],
+  ['Than hoạt tính dùng trong máy lọc nước, khẩu trang vì có khả năng', ['hấp phụ chất màu, chất mùi', 'dẫn điện', 'tan trong nước', 'phản ứng với mọi chất bẩn'], 'Than hoạt tính xốp, hấp phụ mạnh.'],
+  ['Khi kim loại phản ứng với phi kim, nguyên tử kim loại thường', ['nhường electron tạo ion dương', 'nhận electron tạo ion âm', 'nhường electron tạo ion âm', 'không thay đổi số electron'], 'Kim loại dễ nhường electron.'],
+  ['Oxide nào là oxide acid?', ['SO₂', 'CaO', 'Na₂O', 'CuO'], 'SO₂ do phi kim S tạo ra. Ba chất còn lại là oxide base.'],
+  ['Phi kim ở thể lỏng ở điều kiện thường là', ['bromine', 'chlorine', 'iodine', 'oxygen'], 'Bromine là chất lỏng màu nâu đỏ.'],
+  ['Phát biểu nào sai?', ['Mọi phi kim đều ở thể khí ở điều kiện thường', 'Đa số phi kim không dẫn điện', 'Lưu huỳnh dùng để lưu hóa cao su', 'Oxide của phi kim thường là oxide acid'], 'Phi kim có ở cả ba thể rắn, lỏng, khí.'],
+  ['Đốt cháy hoàn toàn 3,2 g lưu huỳnh trong oxygen dư. Khối lượng SO₂ thu được là', ['6,4 g', '3,2 g', '8 g', '12,8 g'], 'S + O₂ → SO₂: 0,1 mol → 0,1 × 64 = 6,4 g.']]},
+{t: 'Giới thiệu hợp chất hữu cơ', b: 22, n: ['Hợp chất hữu cơ là hợp chất của carbon, trừ CO, CO₂, H₂CO₃, muối carbonate và một số chất khác.', 'Hai loại: hydrocarbon (chỉ có C và H) và dẫn xuất của hydrocarbon (có thêm O, N, Cl...).', 'Trong phân tử, C có hóa trị IV, H hóa trị I, O hóa trị II. Mạch carbon có mạch thẳng, mạch nhánh, mạch vòng.', 'Công thức phân tử cho biết số nguyên tử; công thức cấu tạo cho biết thêm trật tự liên kết.', 'Cùng công thức phân tử có thể có cấu tạo khác nhau: C₂H₆O có CH₃–CH₂–OH và CH₃–O–CH₃.'], q: [
+  ['Dãy chỉ gồm hợp chất hữu cơ là', ['CH₄, C₂H₅OH, CH₃Cl', 'CO₂, CH₄, C₂H₄', 'CaCO₃, C₂H₆, CO', 'NaHCO₃, C₆H₆, C₂H₂'], 'CO, CO₂, muối carbonate không phải hợp chất hữu cơ.'],
+  ['Dãy chỉ gồm hydrocarbon là', ['CH₄, C₂H₄, C₃H₈', 'CH₄, C₂H₆O, C₂H₂', 'CH₃Cl, C₂H₆, C₄H₁₀', 'C₂H₄O₂, CH₄, C₆H₆'], 'Hydrocarbon chỉ chứa C và H.'],
+  ['Trong hợp chất hữu cơ, carbon luôn có hóa trị', ['IV', 'II', 'III', 'I'], 'Mỗi nguyên tử C có 4 liên kết.'],
+  ['Công thức cấu tạo cho biết thêm điều gì so với công thức phân tử?', ['Trật tự liên kết giữa các nguyên tử', 'Khối lượng phân tử', 'Số nguyên tử mỗi nguyên tố', 'Thành phần nguyên tố'], 'Công thức phân tử không cho biết trật tự liên kết.'],
+  ['Công thức cấu tạo viết đúng là', ['CH₃–CH₂–OH', 'CH₃–CH₃–OH', 'CH₂–CH₃–OH', 'CH₃=CH₂–OH'], 'Kiểm tra C có đủ 4 liên kết, O có 2, H có 1.'],
+  ['Số công thức cấu tạo ứng với C₄H₁₀ là', ['2', '1', '3', '4'], 'Một mạch thẳng và một mạch nhánh.'],
+  ['Phần trăm khối lượng carbon trong CH₄ là', ['75%', '25%', '80%', '20%'], '12 : 16 × 100% = 75%.'],
+  ['Đốt cháy một chất, sản phẩm làm đục nước vôi trong. Chất đó chắc chắn chứa nguyên tố', ['carbon', 'hydrogen', 'oxygen', 'nitrogen'], 'Sản phẩm có CO₂ nên chất đem đốt chứa C.']]},
+{t: 'Alkane', b: 23, n: ['Alkane là hydrocarbon mạch hở, chỉ có liên kết đơn. Công thức chung CₙH₂ₙ₊₂ (n ≥ 1).', 'Tên: methane CH₄, ethane C₂H₆, propane C₃H₈, butane C₄H₁₀, pentane C₅H₁₂.', 'Phản ứng cháy tỏa nhiều nhiệt: CH₄ + 2O₂ → CO₂ + 2H₂O. Đốt alkane luôn cho số mol H₂O lớn hơn số mol CO₂.', 'Alkane không làm mất màu nước bromine. Dùng làm nhiên liệu: khí gas (LPG) chủ yếu là propane và butane.', 'Khí gas rò rỉ: khóa van, mở cửa, không bật công tắc điện hay lửa.'], q: [
+  ['Công thức chung của alkane là', ['CₙH₂ₙ₊₂', 'CₙH₂ₙ', 'CₙH₂ₙ₋₂', 'CₙHₙ'], 'Alkane mạch hở, chỉ có liên kết đơn.'],
+  ['C₃H₈ có tên là', ['propane', 'ethane', 'butane', 'methane'], '3 nguyên tử C là prop-, đuôi -ane.'],
+  ['Thành phần chính của khí gas (LPG) dùng để đun nấu là', ['propane và butane', 'methane và ethane', 'ethylene và methane', 'hydrogen và oxygen'], 'LPG là khí hóa lỏng gồm C₃H₈ và C₄H₁₀.'],
+  ['Phát hiện khí gas rò rỉ trong bếp, việc không được làm là', ['bật quạt điện để thổi khí ra ngoài', 'khóa van bình gas', 'mở hết cửa', 'báo người lớn'], 'Bật công tắc điện có thể sinh tia lửa gây nổ.'],
+  ['Hệ số của O₂ khi cân bằng C₃H₈ + O₂ → CO₂ + H₂O (hệ số nguyên nhỏ nhất) là', ['5', '3', '4', '10'], 'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.'],
+  ['Đốt cháy hoàn toàn một alkane thì', ['số mol H₂O lớn hơn số mol CO₂', 'số mol H₂O nhỏ hơn số mol CO₂', 'số mol H₂O bằng số mol CO₂', 'chỉ thu được CO₂'], 'CₙH₂ₙ₊₂ cho n CO₂ và n + 1 H₂O.'],
+  ['Thể tích O₂ (đkc) cần để đốt cháy hoàn toàn 1,6 g CH₄ là', ['4,958 L', '2,479 L', '7,437 L', '9,916 L'], 'CH₄ 0,1 mol cần 0,2 mol O₂ → 4,958 L.'],
+  ['Đốt 0,1 mol alkane X thu được 0,4 mol CO₂. X là', ['C₄H₁₀', 'C₃H₈', 'C₄H₈', 'C₂H₆'], 'Số C = 0,4 : 0,1 = 4; alkane 4C là C₄H₁₀.']]},
+{t: 'Alkene', b: 24, n: ['Alkene là hydrocarbon mạch hở, có một liên kết đôi C=C. Công thức chung CₙH₂ₙ (n ≥ 2). Ethylene CH₂=CH₂, propylene CH₂=CH–CH₃.', 'Cháy: C₂H₄ + 3O₂ → 2CO₂ + 2H₂O, số mol CO₂ bằng số mol H₂O.', 'Làm mất màu nước bromine: C₂H₄ + Br₂ → C₂H₄Br₂. Dùng để phân biệt ethylene với methane.', 'Trùng hợp tạo polymer: nCH₂=CH₂ → (–CH₂–CH₂–)ₙ, là polyethylene (PE).', 'Ứng dụng: sản xuất nhựa PE, PP, ethylic alcohol; ethylene kích thích quả mau chín.'], q: [
+  ['Chất làm mất màu nước bromine là', ['C₂H₄', 'CH₄', 'C₂H₆', 'C₃H₈'], 'Ethylene có liên kết đôi.'],
+  ['Công thức chung của alkene là', ['CₙH₂ₙ', 'CₙH₂ₙ₊₂', 'CₙH₂ₙ₋₂', 'CₙH₂ₙ₊₁'], 'Alkene mạch hở có một liên kết đôi.'],
+  ['Trùng hợp ethylene thu được', ['polyethylene (PE)', 'polypropylene (PP)', 'ethane', 'cao su'], 'nCH₂=CH₂ → (–CH₂–CH₂–)ₙ.'],
+  ['Để phân biệt hai bình khí mất nhãn CH₄ và C₂H₄, dùng', ['nước bromine', 'nước vôi trong', 'quỳ tím ẩm', 'dung dịch NaCl'], 'Chỉ C₂H₄ làm mất màu nước bromine.'],
+  ['Xếp quả chín cạnh quả xanh thì quả xanh nhanh chín vì quả chín sinh ra khí', ['ethylene', 'methane', 'oxygen', 'nitrogen'], 'Ethylene kích thích quá trình chín.'],
+  ['Công thức cấu tạo của propylene là', ['CH₂=CH–CH₃', 'CH₃–CH₂–CH₃', 'CH₂=CH₂', 'CH₃–CH₃'], 'Alkene có 3 nguyên tử C.'],
+  ['Cho 2,8 g C₂H₄ phản ứng hết với nước bromine. Khối lượng Br₂ phản ứng là', ['16 g', '8 g', '32 g', '1,6 g'], 'C₂H₄ 0,1 mol phản ứng với 0,1 mol Br₂ = 16 g.'],
+  ['Đốt cháy hoàn toàn 0,1 mol C₂H₄, thể tích CO₂ (đkc) thu được là', ['4,958 L', '2,479 L', '7,437 L', '4,48 L'], '0,1 mol C₂H₄ cho 0,2 mol CO₂ → 4,958 L.']]},
+{t: 'Nguồn nhiên liệu', b: 25, n: ['Dầu mỏ là chất lỏng sánh, màu nâu đen, nhẹ hơn nước, không tan trong nước, là hỗn hợp nhiều hydrocarbon. Chưng cất dầu mỏ được khí gas, xăng, dầu hỏa, dầu diesel, dầu mazut, nhựa đường.', 'Khí thiên nhiên chủ yếu là methane. Khí mỏ dầu là hỗn hợp methane, ethane, propane, butane...', 'Nhiên liệu là chất cháy được, tỏa nhiệt và phát sáng. Có ba thể: rắn (than, củi), lỏng (xăng, dầu, cồn), khí (khí gas, khí thiên nhiên, biogas).', 'Dùng nhiên liệu hiệu quả: cung cấp đủ oxygen, tăng diện tích tiếp xúc với không khí, điều chỉnh lượng nhiên liệu phù hợp nhu cầu.', 'Thiếu oxygen sinh ra CO rất độc. Không đốt than trong phòng kín. Không dùng nước dập đám cháy xăng dầu.'], q: [
+  ['Thành phần chính của khí thiên nhiên là', ['methane', 'butane', 'ethylene', 'hydrogen'], 'Khí thiên nhiên chủ yếu là CH₄.'],
+  ['Tách dầu mỏ thành xăng, dầu hỏa, dầu diesel bằng phương pháp', ['chưng cất', 'lọc', 'điện phân', 'cô cạn'], 'Các phần có nhiệt độ sôi khác nhau.'],
+  ['Đốt than trong phòng kín rất nguy hiểm vì sinh ra nhiều khí', ['CO', 'O₂', 'N₂', 'H₂'], 'Thiếu oxygen, than cháy sinh CO rất độc.'],
+  ['Không dùng nước dập đám cháy xăng dầu vì xăng dầu', ['nhẹ hơn nước, không tan trong nước nên cháy lan rộng', 'tan trong nước', 'phản ứng với nước sinh khí cháy', 'nặng hơn nước'], 'Xăng dầu nổi lên trên và lan theo nước. Dùng cát, chăn ướt hoặc bình chữa cháy phù hợp.'],
+  ['Chẻ nhỏ củi khi đun nhằm', ['tăng diện tích tiếp xúc với không khí', 'giảm lượng oxygen', 'làm củi bớt nóng', 'giảm nhiệt tỏa ra'], 'Tiếp xúc nhiều với không khí thì cháy nhanh và hết hơn.'],
+  ['Nhiên liệu nào là nhiên liệu tái tạo?', ['Biogas', 'Than đá', 'Dầu hỏa', 'Khí mỏ dầu'], 'Biogas sinh ra từ chất thải hữu cơ. Các chất còn lại là nhiên liệu hóa thạch.'],
+  ['Phát biểu đúng về dầu mỏ là', ['dầu mỏ là hỗn hợp nhiều hydrocarbon', 'dầu mỏ là một hydrocarbon nguyên chất', 'dầu mỏ nặng hơn nước', 'dầu mỏ tan nhiều trong nước'], 'Dầu mỏ là hỗn hợp nên không có nhiệt độ sôi nhất định.'],
+  ['Đốt cháy 1 mol CH₄ tỏa ra khoảng 890 kJ. Đốt 8 g CH₄ tỏa ra khoảng', ['445 kJ', '890 kJ', '1780 kJ', '111 kJ'], '8 g CH₄ là 0,5 mol → 0,5 × 890 = 445 kJ.']]}
+];
+// ---- hai đề thi thử: 12 câu chọn đáp án (3 đ), 2 câu đúng/sai (2 đ), 4 câu trả lời ngắn (2 đ), 3 câu tự luận (3 đ) ----
+const HKD = [
+{t: 'Đề 1: Kim loại và phi kim', pv: 'Bài 18–21', mc: [
+  ['Tính chất vật lí chung của kim loại là', ['dẻo, dẫn điện, dẫn nhiệt, có ánh kim', 'cứng, nhẹ, dẫn điện, dễ gãy', 'dẻo, cách điện, có ánh kim', 'nhẹ, dẫn nhiệt kém, có màu'], 'Bốn tính chất vật lí chung của kim loại.'],
+  ['Kim loại dẫn điện tốt nhất là', ['bạc', 'đồng', 'nhôm', 'sắt'], 'Thứ tự: Ag, Cu, Au, Al, Fe.'],
+  ['Kim loại không phản ứng với oxygen kể cả khi nung nóng là', ['Au', 'Fe', 'Cu', 'Al'], 'Vàng rất kém hoạt động.'],
+  ['Cặp chất phản ứng được với nhau là', ['Cu và dung dịch AgNO₃', 'Ag và dung dịch HCl', 'Cu và dung dịch FeSO₄', 'Fe và dung dịch MgCl₂'], 'Cu đứng trước Ag: Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag.'],
+  ['Cho mẩu Na vào cốc nước có phenolphthalein, dung dịch thu được có màu', ['hồng', 'xanh', 'vàng', 'không màu'], '2Na + 2H₂O → 2NaOH + H₂; NaOH làm phenolphthalein hóa hồng.'],
+  ['Dãy kim loại đều phản ứng với dung dịch HCl là', ['Mg, Al, Fe', 'Mg, Cu, Zn', 'Al, Ag, Fe', 'Cu, Ag, Au'], 'Cả ba đứng trước H.'],
+  ['Kim loại được tách bằng phương pháp điện phân nóng chảy là', ['Na', 'Fe', 'Cu', 'Zn'], 'Na hoạt động rất mạnh.'],
+  ['Gang và thép đều là hợp kim của sắt với nguyên tố chính là', ['carbon', 'nhôm', 'đồng', 'chlorine'], 'Khác nhau ở hàm lượng carbon.'],
+  ['Nguyên liệu nào dùng để sản xuất gang?', ['Quặng hematite, than cốc, đá vôi', 'Quặng bauxite, cryolite', 'Quặng kẽm, than cốc', 'Thép phế liệu, đồng'], 'Hematite chứa Fe₂O₃.'],
+  ['Phi kim dùng để lưu hóa cao su là', ['lưu huỳnh', 'chlorine', 'carbon', 'bromine'], 'Lưu huỳnh làm cao su bền và đàn hồi hơn.'],
+  ['Khi phản ứng với kim loại, nguyên tử chlorine', ['nhận 1 electron tạo ion Cl⁻', 'nhường 1 electron tạo ion Cl⁺', 'nhận 2 electron', 'không nhận electron'], 'Phi kim nhận electron tạo ion âm.'],
+  ['Cho 6,5 g Zn vào dung dịch HCl dư, thể tích H₂ (đkc) là', ['2,479 L', '4,958 L', '2,24 L', '6,5 L'], 'Zn 0,1 mol → H₂ 0,1 mol → 2,479 L.']],
+ ds: [
+  ['Cho Mg, Fe, Cu có kích thước như nhau lần lượt vào ba ống nghiệm đựng dung dịch HCl.', [['Ống chứa Mg và ống chứa Fe có khí thoát ra.', 1, 'Mg, Fe đứng trước H.'], ['Khí ở ống chứa Fe thoát ra nhanh hơn ở ống chứa Mg.', 0, 'Mg hoạt động mạnh hơn Fe nên phản ứng nhanh hơn.'], ['Ống chứa Cu có dung dịch chuyển sang màu xanh.', 0, 'Cu không phản ứng với HCl.'], ['Có thể kết luận Mg hoạt động mạnh nhất trong ba kim loại.', 1, 'Mg phản ứng mạnh nhất.']]],
+  ['Về quá trình sản xuất gang trong lò cao:', [['Khí CO khử oxide của sắt ở nhiệt độ cao.', 1, 'Fe₂O₃ + 3CO → 2Fe + 3CO₂.'], ['Than cốc vừa là nhiên liệu vừa tạo ra CO.', 1, 'C + O₂ → CO₂; CO₂ + C → 2CO.'], ['Gang có hàm lượng carbon thấp hơn thép.', 0, 'Gang 2–5%, thép dưới 2%.'], ['Có thể thay sắt bằng nhôm: dùng CO khử Al₂O₃ để tách nhôm.', 0, 'CO không khử được Al₂O₃.']]]],
+ sn: [['Cho 5,6 g Fe phản ứng hết với dung dịch HCl dư. Thể tích H₂ (đkc) là bao nhiêu lít?', 2.479, 'Fe 0,1 mol → H₂ 0,1 mol → 2,479 L.'], ['Trong các kim loại K, Ca, Zn, Fe, Cu, Ag, có bao nhiêu kim loại phản ứng với dung dịch H₂SO₄ loãng?', 4, 'K, Ca, Zn, Fe.'], ['Khử hoàn toàn 16 g Fe₂O₃ bằng CO dư. Khối lượng sắt thu được là bao nhiêu gam?', 11.2, '0,1 mol Fe₂O₃ → 0,2 mol Fe = 11,2 g.'], ['Ngâm lá kẽm dư trong 100 mL dung dịch CuSO₄ 1 M đến khi phản ứng xong. Khối lượng đồng tạo ra là bao nhiêu gam?', 6.4, 'CuSO₄ 0,1 mol → Cu 0,1 mol = 6,4 g.']],
+ tl: [['Viết phương trình hóa học của các phản ứng:\na) magnesium với oxygen; b) sodium với nước; c) nhôm với dung dịch HCl; d) kẽm với lưu huỳnh.', '2Mg + O₂ → 2MgO (t°)\n2Na + 2H₂O → 2NaOH + H₂↑\n2Al + 6HCl → 2AlCl₃ + 3H₂↑\nZn + S → ZnS (t°)', ''],
+  ['Ngâm một đinh sắt sạch trong dung dịch CuSO₄. Nêu hiện tượng, viết phương trình và giải thích.', 'Có chất rắn màu đỏ bám ngoài đinh sắt, màu xanh của dung dịch nhạt dần.\nFe + CuSO₄ → FeSO₄ + Cu↓\nSắt hoạt động hóa học mạnh hơn đồng nên đẩy được đồng ra khỏi dung dịch muối.', '~đỏ; ~nhạt; ~mạnh hơn/đứng trước/đẩy'],
+  ['Cho 12 g hỗn hợp Mg và Cu vào dung dịch HCl dư, thu được 4,958 L khí H₂ (đkc).\na) Viết phương trình hóa học.\nb) Tính phần trăm khối lượng mỗi kim loại.', 'a) Mg + 2HCl → MgCl₂ + H₂↑\nCu không phản ứng với HCl.\nb) H₂ 0,2 mol → Mg 0,2 mol = 4,8 g.\n%Mg = 4,8 : 12 = 40%; %Cu = 60%.', '%Mg=40; %Cu=60']]},
+{t: 'Đề 2: Kim loại đến hydrocarbon', pv: 'Bài 18–25', mc: [
+  ['Kim loại hoạt động hóa học mạnh nhất trong các kim loại sau là', ['K', 'Al', 'Fe', 'Cu'], 'K đứng đầu dãy.'],
+  ['Kim loại đẩy được Fe ra khỏi dung dịch FeSO₄ là', ['Mg', 'Cu', 'Ag', 'Pb'], 'Mg đứng trước Fe.'],
+  ['Hợp kim có nhiều ứng dụng hơn kim loại nguyên chất chủ yếu vì thường', ['cứng và bền hơn', 'nhẹ hơn và rẻ hơn mọi kim loại', 'dẫn điện tốt hơn', 'dẻo hơn'], 'Hợp kim thường cứng hơn kim loại thành phần.'],
+  ['Oxide tạo bởi kim loại và thường là oxide base là', ['MgO', 'SO₂', 'P₂O₅', 'CO₂'], 'MgO phản ứng với acid tạo muối và nước.'],
+  ['Chất nào là hợp chất hữu cơ?', ['C₂H₅OH', 'CaCO₃', 'CO', 'Na₂CO₃'], 'Ethylic alcohol.'],
+  ['Chất nào là dẫn xuất của hydrocarbon?', ['CH₃Cl', 'C₂H₆', 'C₃H₆', 'CH₄'], 'Có thêm nguyên tố Cl ngoài C và H.'],
+  ['Hydrocarbon chỉ có liên kết đơn, mạch hở thuộc loại', ['alkane', 'alkene', 'polymer', 'dẫn xuất'], 'Alkane chỉ có liên kết đơn.'],
+  ['C₂H₆ có tên là', ['ethane', 'ethylene', 'methane', 'propane'], '2 nguyên tử C là eth-, đuôi -ane.'],
+  ['Sản phẩm của phản ứng CH₂=CH₂ + Br₂ là', ['CH₂Br–CH₂Br', 'CH₃–CHBr₂', 'CH₃–CH₂Br', 'CHBr=CHBr'], 'Mỗi nguyên tử C của liên kết đôi gắn thêm 1 nguyên tử Br.'],
+  ['Túi nylon thường làm từ polymer nào?', ['PE', 'Cao su', 'Cellulose', 'Protein'], 'PE được trùng hợp từ ethylene.'],
+  ['Sản phẩm không thu được khi chưng cất dầu mỏ là', ['cồn', 'xăng', 'dầu hỏa', 'dầu diesel'], 'Cồn sản xuất từ tinh bột hoặc ethylene.'],
+  ['Biện pháp dùng nhiên liệu hiệu quả là', ['cung cấp đủ không khí khi đốt', 'đốt càng nhiều càng tốt', 'đậy kín bếp khi đang cháy', 'dùng than ẩm'], 'Đủ oxygen thì nhiên liệu cháy hoàn toàn.']],
+ ds: [
+  ['Về ethylene (C₂H₄):', [['Phân tử có một liên kết đôi C=C.', 1, 'CH₂=CH₂.'], ['Không làm mất màu nước bromine.', 0, 'C₂H₄ + Br₂ → C₂H₄Br₂.'], ['Trùng hợp ethylene thu được polyethylene.', 1, 'Dùng làm túi, chai nhựa.'], ['Đốt cháy ethylene thu được số mol CO₂ bằng số mol H₂O.', 1, 'C₂H₄ + 3O₂ → 2CO₂ + 2H₂O.']]],
+  ['Ngâm một thanh kẽm trong dung dịch CuSO₄.', [['Kẽm tan một phần, đồng bám lên thanh kẽm.', 1, 'Zn + CuSO₄ → ZnSO₄ + Cu.'], ['Màu xanh của dung dịch đậm dần.', 0, 'CuSO₄ giảm nên màu nhạt dần.'], ['Thay kẽm bằng bạc thì hiện tượng tương tự.', 0, 'Ag đứng sau Cu nên không phản ứng.'], ['Khối lượng thanh kẽm giảm sau phản ứng.', 1, 'Tan 65 g Zn thì chỉ bám vào 64 g Cu.']]]],
+ sn: [['Một phân tử alkane có 4 nguyên tử carbon thì có bao nhiêu nguyên tử hydrogen?', 10, 'C₄H₁₀.'], ['Đốt cháy hoàn toàn 1,6 g CH₄. Thể tích CO₂ (đkc) thu được là bao nhiêu lít?', 2.479, 'CH₄ 0,1 mol → CO₂ 0,1 mol → 2,479 L.'], ['Cho 2,7 g Al phản ứng hết với dung dịch HCl dư. Số mol H₂ thu được là bao nhiêu?', 0.15, '2Al + 6HCl → 2AlCl₃ + 3H₂: 0,1 × 3 : 2 = 0,15 mol.'], ['Dẫn khí ethylene dư qua dung dịch chứa 8 g Br₂. Khối lượng ethylene phản ứng là bao nhiêu gam?', 1.4, 'Br₂ 0,05 mol → C₂H₄ 0,05 mol = 1,4 g.']],
+ tl: [['Viết phương trình hóa học của các phản ứng:\na) đốt cháy methane; b) ethylene với nước bromine; c) sắt với dung dịch HCl; d) đồng với dung dịch AgNO₃.', 'CH₄ + 2O₂ → CO₂ + 2H₂O (t°)\nC₂H₄ + Br₂ → C₂H₄Br₂\nFe + 2HCl → FeCl₂ + H₂↑\nCu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag↓', ''],
+  ['a) Viết công thức cấu tạo của alkane C₃H₈ và alkene C₃H₆.\nb) Nêu cách phân biệt hai khí đó bằng phương pháp hóa học.', 'a) C₃H₈: CH₃–CH₂–CH₃. C₃H₆: CH₂=CH–CH₃.\nb) Dẫn từng khí qua nước bromine: khí làm mất màu nước bromine là C₃H₆, khí không có hiện tượng là C₃H₈.\nC₃H₆ + Br₂ → C₃H₆Br₂', 'a) CTCT của C₃H₈=CH₃–CH₂–CH₃; a) CTCT của C₃H₆=CH₂=CH–CH₃; ~mất màu/nhạt màu'],
+  ['Đốt cháy hoàn toàn 4,4 g một alkane X, thu được 13,2 g CO₂ và 7,2 g H₂O.\na) Tìm công thức phân tử của X.\nb) Tính thể tích O₂ (đkc) đã dùng.', 'a) CO₂ 0,3 mol; H₂O 0,4 mol → X = 0,4 − 0,3 = 0,1 mol; số C = 3 → CTPT của X: C₃H₈ (M = 44, đúng 4,4 g).\nb) C₃H₈ + 5O₂ → 3CO₂ + 4H₂O (t°)\nO₂ 0,5 mol → V = 12,395 L.', 'a) CTPT của X=C₃H₈; b) V O₂ (lít)=12,395']]}
+];
+HKD.forEach((d, i) => { KQD['HK' + (i + 1)] = d.tl.map(x => x[2]); });
+const HKN = [
+ ['Đề cương học kì 1 KHTN 9, Kết nối tri thức', 'https://vietjack.com/de-kiem-tra-lop-9/de-cuong-on-tap-hoc-ki-1-khtn-lop-9-ket-noi.jsp', 'phần Hóa: bài 18–21, có thêm câu hữu cơ'],
+ ['Danh sách đề cuối kì 1 của các trường THCS ở Hà Nội', 'https://vietjack.com/de-kiem-tra-lop-9/de-thi-hoc-ki-1-khoa-hoc-tu-nhien-lop-9.jsp', '11 đề các năm 2024–2026; nhiều đề ở dạng ảnh'],
+ ['3 đề học kì 1, Kết nối tri thức, có đáp án', 'https://vietjack.com/de-kiem-tra-lop-9/de-thi-khoa-hoc-tu-nhien-9-hoc-ki-1-ket-noi-tri-thuc.jsp', 'cấu trúc mới'],
+ ['Đề học kì 1 số 1, Kết nối tri thức', 'https://loigiaihay.com/de-thi-hoc-ki-1-khtn-9-ket-noi-tri-thuc-de-so-1-a177675.html', 'có đáp án'],
+ ['Đề học kì 1 số 5, Kết nối tri thức', 'https://loigiaihay.com/de-thi-hoc-ki-1-khtn-9-ket-noi-tri-thuc-de-so-5-a178057.html', 'có kim loại và hydrocarbon'],
+ ['Đề học kì 1 số 6, Kết nối tri thức', 'https://loigiaihay.com/de-thi-hoc-ki-1-khtn-9-ket-noi-tri-thuc-de-so-6-a178058.html', 'phần Hóa: kim loại, tách kim loại'],
+ ['Bộ đề cuối kì 1 theo công văn 7991, có ma trận', 'https://hoatieu.vn/de-thi-cuoi-ki-1-khoa-hoc-tu-nhien-9-ket-noi-tri-thuc-226788', 'tải file có thể cần tài khoản']
+];
+// ---- tiến độ: mỗi câu có mức 0, 1, 2; đúng ở hai lượt khác nhau là thuộc, sai thì về 0 ----
+const hkS = () => { S.hk = S.hk || {pv: 8, q: {}}; return S.hk; }, hkM = (c, i) => ((S.hk || {}).q || {})[c + '.' + i] || 0;
+const hkPV = () => (S.hk || {}).pv === 4 ? 4 : 8, hkP = c => Math.round(HK[c].q.reduce((a, _, i) => a + hkM(c, i), 0) / (2 * HK[c].q.length) * 100);
+const hkTong = () => { const n = hkPV(); return Math.round([...Array(n).keys()].reduce((a, c) => a + hkP(c), 0) / n); };
+const hkItem = (x, seed) => { const ix = shuffle([0, 1, 2, 3], rng(seed)); return {q: x[0], o: ix.map(i => x[1][i]), a: ix.indexOf(0), e: x[2]}; };
+const thanhP = p => `<div role="img" aria-label="${p}%" style="height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0"><div style="height:100%;width:${p}%;background:${p >= 80 ? '#13794a' : 'var(--g)'}"></div></div>`;
+const hkThe = () => { const p = hkTong(); return `<div class="card" style="margin-top:18px"><h3>Luyện học kì 1</h3><p>Ôn đúng phần Hóa của KHTN 9 học kì 1: ${hkPV()} chủ đề, luyện đến khi thuộc, có 2 đề thi thử 45 phút.</p>${thanhP(p)}<p class="sm mut">Đã thành thạo ${p}%</p><div class="row"><a href="#hk1-luyen"><button>Luyện học kì 1 thành thạo</button></a><a href="#hk1"><button class="s">Chủ đề và đề thi thử</button></a></div></div>`; };
+V.hk1 = () => { const n = hkPV(), p = hkTong(); return `<h2>Luyện học kì 1</h2><p class="mut">Phần Hóa của môn Khoa học tự nhiên 9 theo chương trình hiện hành; số bài ghi theo sách Kết nối tri thức. Câu hỏi do app soạn. Mỗi trường kiểm tra đến một bài khác nhau, hãy chọn phạm vi theo đề cương của thầy cô.</p>
+  <div class="card"><h3>Phạm vi kiểm tra</h3><div class="row cap"><button class="o" data-pv="4" aria-pressed="${n === 4}">Kim loại, phi kim (bài 18–21)</button><button class="o" data-pv="8" aria-pressed="${n === 8}">Đến hết hydrocarbon (bài 18–25)</button></div>${thanhP(p)}<p><b>Thành thạo ${p}%.</b> ${p >= 80 ? 'Đã sẵn sàng. Làm đề thi thử để kiểm tra.' : 'Mục tiêu từ 80% trước ngày kiểm tra.'}</p><div class="row"><a href="#hk1-luyen"><button>Luyện 10 câu</button></a></div><p class="sm mut">App chọn câu chưa thuộc trước. Một câu tính là thuộc khi trả lời đúng ở hai lượt khác nhau; trả lời sai thì phải luyện lại từ đầu.</p></div>
+  ${HK.slice(0, n).map((h, c) => { const q = hkP(c); return `<div class="card"><h3>Bài ${h.b}: ${esc(h.t)}</h3>${thanhP(q)}<p class="sm mut">Thành thạo ${q}%</p><details class="hgo"><summary>Kiến thức cần nhớ</summary><ul class="th">${h.n.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details><div class="row" style="margin-top:8px"><a href="#hk1-cd-${c}"><button class="${q >= 80 ? 's' : ''}">Luyện chủ đề này</button></a><a href="#in"><button class="o" data-inhk="c${c}">In phiếu</button></a></div></div>`; }).join('')}
+  <h3 style="margin-top:24px">Đề thi thử, 45 phút</h3><p class="mut">7 điểm trắc nghiệm (chọn đáp án, đúng/sai, trả lời ngắn) và 3 điểm tự luận. Trường có thể ra cấu trúc khác.</p><div class="grid">${HKD.map((d, i) => { const r = S.tests['hk' + (i + 1)]; return `<div class="card"><b>${esc(d.t)}</b><div class="sm mut">${d.pv}${r ? ` · đã làm ${num(r.sc, 2)}/10` : ''}</div><div class="row" style="margin-top:8px"><a href="#hk1-thi-${i + 1}"><button>${r ? 'Làm lại' : 'Làm bài'}</button></a><a href="#in"><button class="o" data-inhk="d${i}">In đề</button></a></div></div>`; }).join('')}</div>
+  <h3 style="margin-top:24px">Nguồn đề khác</h3><p class="mut">Mở trang gốc, cần có mạng. Đề gộp cả Vật lí, Hóa học, Sinh học.</p><div class="ul">${HKN.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener"><span class="sym kt">HK1</span><span><b>${esc(x[0])}</b><small>${esc(new URL(x[1]).hostname.replace('www.', ''))} · ${esc(x[2])}</small></span></a>`).join('')}</div>`; };
+V.hk1.on = () => { document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { hkS().pv = +b.dataset.pv; save(); route(); }); document.querySelectorAll('[data-inhk]').forEach(b => b.onclick = () => { PRINT.kind = 'hk'; PRINT.hk = b.dataset.inhk; }); };
+function hkChon(cd) { // chọn 10 câu, mức thấp trước, rải đều chủ đề
+  const cs = cd == null ? [...Array(hkPV()).keys()] : [cd], r = Math.random, L = [];
+  for (const m of [0, 1, 2]) { const nhom = cs.map(c => HK[c].q.map((_, i) => [c, i]).filter(x => hkM(...x) === m).sort(() => r() - .5)).sort(() => r() - .5); while (nhom.some(x => x.length)) for (const x of nhom) if (x.length) L.push(x.shift()); }
+  return L.slice(0, cd == null ? 10 : 8);
+}
+const hkLuyen = cd => cd != null && !HK[cd] ? V.hk1() : `<p class="sm"><a href="#hk1">← Luyện học kì 1</a></p><h2>${cd == null ? 'Luyện thành thạo' : esc(HK[cd].t)}</h2><div id="hkl"></div>`;
+function hkLuyenOn(cd) {
+  const G = $('#hkl'); if (!G) return; const L = hkChon(cd), tr = cd == null ? hkTong() : hkP(cd), sai = []; let k = 0, dung = 0;
+  const hien = () => {
+    if (k >= L.length) { const s = cd == null ? hkTong() : hkP(cd); G.innerHTML = `<div class="card"><h3>Đúng ${dung}/${L.length} câu</h3>${thanhP(s)}<p>Thành thạo ${tr}% → <b>${s}%</b>.</p>${sai.length ? `<p><b>Xem lại:</b></p><ul class="th">${sai.map(([c, i]) => `<li>${esc(HK[c].q[i][0])} <b>${esc(HK[c].q[i][1][0])}</b></li>`).join('')}</ul>` : '<p>Không sai câu nào.</p>'}<div class="row"><button id="hkt">Luyện lượt nữa</button><a href="#hk1"><button class="s">Về trang học kì 1</button></a></div></div>`; $('#hkt').onclick = () => route(); return; }
+    const [c, i] = L[k], it = hkItem(HK[c].q[i], Math.floor(Math.random() * 1e9));
+    G.innerHTML = `<div class="card"><p class="sm mut">Câu ${k + 1}/${L.length} · ${esc(HK[c].t)}</p><div class="q" style="border:0"><b>${br(it.q)}</b>${it.o.map((o, j) => `<button class="opt" data-j="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}<div class="gt" role="status" hidden></div></div><div class="row" id="hkn" hidden><button>${k + 1 < L.length ? 'Câu tiếp' : 'Xem kết quả'}</button></div></div>`;
+    G.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      if (!$('#hkn').hidden) return; const ok = +b.dataset.j === it.a, q = hkS().q, id = c + '.' + i; q[id] = ok ? Math.min(2, (q[id] || 0) + 1) : 0; if (ok) dung++; else sai.push([c, i]); markDay();
+      G.querySelectorAll('.opt').forEach(x => { if (+x.dataset.j === it.a) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      const g = G.querySelector('.gt'); g.hidden = false; g.className = 'gt ' + (ok ? 'dung' : 'sai'); g.textContent = (ok ? 'Đúng. ' : 'Chưa đúng. ') + it.e; $('#hkn').hidden = false; $('#hkn button').focus();
+    });
+    $('#hkn button').onclick = () => { k++; hien(); };
+  };
+  hien();
+}
+const hkMC = n => HKD[n].mc.map((x, i) => hkItem(x, (n + 1) * 1009 + i * 131));
+function hkThi(n) {
+  const d = HKD[n]; if (!d) return V.hk1();
+  return `<p class="sm"><a href="#hk1">← Luyện học kì 1</a></p><h2>${esc(d.t)}</h2><div class="card row" style="justify-content:space-between"><div><div class="timer" id="tm">45:00</div><div class="sm mut">Thời gian làm bài 45 phút · ${d.pv}</div></div><div class="row"><button id="tst">Bắt đầu tính giờ</button><a href="#in"><button class="o" data-inhk="d${n}">In đề</button></a></div></div>
+  <div class="card"><h3>Phần I. Chọn đáp án (3 điểm)</h3><div id="tq">${quizHTML(hkMC(n), 'h')}</div></div>
+  <div class="card"><h3>Phần II. Đúng / Sai (2 điểm)</h3><p class="sm mut">Mỗi câu 1 điểm: đúng 1 ý 0,1; 2 ý 0,25; 3 ý 0,5; 4 ý 1 điểm.</p>${d.ds.map((x, a) => `<p><b>Câu ${a + 1}.</b> ${esc(x[0])}</p>${x[1].map((y, b) => `<div class="ds" data-hd="${a}.${b}"><span><b>${'abcd'[b]})</b> ${esc(y[0])}</span><span class="cap"><button class="o" data-v="1" aria-pressed="false">Đúng</button><button class="o" data-v="0" aria-pressed="false">Sai</button></span><div class="gt" hidden></div></div>`).join('')}`).join('')}</div>
+  <div class="card"><h3>Phần III. Trả lời ngắn (2 điểm)</h3>${d.sn.map((x, i) => `<div class="ds"><label for="hs${i}"><b>${i + 1}.</b> ${esc(x[0])}</label><input id="hs${i}" inputmode="decimal" autocomplete="off" style="width:130px"><div class="gt" id="hg${i}" hidden></div></div>`).join('')}</div>
+  <div class="card"><h3>Phần IV. Tự luận (3 điểm)</h3><p class="sm mut">Làm ra giấy, rồi ghi phương trình và kết quả vào ô để máy chấm.</p>${HDG}${d.tl.map((x, i) => `<div class="q"><b>Câu ${i + 1} (1 điểm).</b> ${br(x[0])}${oTL(tieuChi('HK' + (n + 1), i, x[1]), 'h' + i)}<div id="he${i}"></div>${anhHTML('h' + i)}</div>`).join('')}</div>
+  <div class="row"><button id="tsub">Nộp bài</button><span id="tres" class="mut" role="status"></span></div>`;
+}
+function hkThiOn(n) {
+  const d = HKD[n]; if (!d) return; const id = 'hk' + (n + 1), M = hkMC(n), ch = {}; let ok = 0, xong = false;
+  $('#tst').onclick = () => demGio(45); document.querySelector('[data-inhk]').onclick = () => { PRINT.kind = 'hk'; PRINT.hk = 'd' + n; };
+  gheNhap($('#main') || document.body, id); anhBind($('#main') || document.body, m => ({ten: d.t, de: d.tl[+m.slice(1)][0], loiGiai: d.tl[+m.slice(1)][1]}));
+  $('#tq').querySelectorAll('.opt').forEach(b => b.onclick = () => { if (!xong) $('#tq').querySelectorAll(`.opt[data-q="${b.dataset.q}"]`).forEach(x => x.classList.toggle('sel', x === b)); });
+  document.querySelectorAll('[data-hd]').forEach(r => r.querySelectorAll('button').forEach(b => b.onclick = () => { if (xong) return; ch[r.dataset.hd] = +b.dataset.v; r.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+  $('#tsub').onclick = () => {
+    if (xong) return; xong = true; clearInterval(timerId);
+    const Q = $('#tq'); M.forEach((it, i) => { const s = Q.querySelector(`.opt.sel[data-q="h${i}"]`), j = s ? +s.dataset.j : null; if (j === it.a) ok++; Q.querySelectorAll(`.opt[data-q="h${i}"]`).forEach(x => { if (+x.dataset.j === it.a) x.classList.add('right'); else if (+x.dataset.j === j) x.classList.add('wrong'); }); Q.querySelector(`.q[data-i="${i}"] .exw`).innerHTML = `<div class="ex"><b>${j === it.a ? 'Đúng.' : j == null ? 'Chưa chọn.' : 'Chưa đúng.'}</b> ${esc(it.e)}</div>`; });
+    let p2 = 0, p3 = 0, p4 = 0;
+    d.ds.forEach((x, a) => { let c = 0; x[1].forEach((y, b) => { const v = ch[a + '.' + b], r = v === y[1]; if (r) c++; const g = document.querySelector(`[data-hd="${a}.${b}"] .gt`); g.hidden = false; g.className = 'gt ' + (r ? 'dung' : 'sai'); g.textContent = `${r ? 'Chính xác.' : v == null ? 'Chưa chọn.' : 'Chưa đúng.'} ${y[1] ? 'Đúng' : 'Sai'}: ${y[2]}`; }); p2 += [0, .1, .25, .5, 1][c]; });
+    d.sn.forEach((x, i) => { const e = $('#hs' + i), r = e.value.trim() !== '' && gan(e.value, x[1], .011); if (r) p3 += .5; const g = $('#hg' + i); g.hidden = false; g.className = 'gt ' + (r ? 'dung' : 'sai'); g.textContent = `${r ? 'Chính xác.' : 'Chưa đúng.'} Đáp số ${num(x[1])}. ${x[2]}`; e.disabled = true; });
+    d.tl.forEach((x, i) => { const r = chamTL(tieuChi('HK' + (n + 1), i, x[1]), docO('h' + i), docW('h' + i)), s = Math.round(r.ti * 20) / 20; p4 += s; $('#he' + i).innerHTML = `<p><b>${num(s, 2)}/1 điểm</b></p>${kqHTML(r)}<details><summary>Lời giải</summary><div class="sol">${esc(x[1])}</div></details>`; });
+    const sc = Math.min(10, ok * .25 + p2 + p3 + p4); S.tests[id] = {id, sc, d: today()}; markDay(); document.querySelectorAll('[data-o],[data-w]').forEach(e => { e.disabled = true; }); $('#tsub').disabled = true; delete NH[id]; luuNhap();
+    $('#tres').innerHTML = `<b>${num(sc, 2)}/10.</b> Chọn đáp án ${num(ok * .25, 2)}/3; đúng/sai ${num(p2, 2)}/2; trả lời ngắn ${num(p3, 2)}/2; tự luận ${num(p4, 2)}/3. Đã lưu.`;
+  };
+}
+// ---- bản in: d0, d1 là đề; c0–c7 là phiếu chủ đề. Trả về [thân, đáp án]
+function hkIn(k, info, mcq, ansMcq) {
+  const n = +k.slice(1);
+  if (k[0] === 'c') { const h = HK[n], M = h.q.map((x, i) => hkItem(x, n * 100 + i * 7 + 3)); return [`<h1>Ôn học kì 1, bài ${h.b}: ${esc(h.t)}</h1>${info}<h2>Kiến thức cần nhớ</h2><ul>${h.n.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h2>Trắc nghiệm</h2>${mcq(M)}`, `Đáp án: ${ansMcq(M)}\n${M.map((x, i) => `Câu ${i + 1}. ${esc(x.e)}`).join('\n')}`]; }
+  const d = HKD[n], M = hkMC(n);
+  return [`<h1>Thi thử học kì 1, ${esc(d.t.toLowerCase())} (45 phút)</h1>${info}<h2>Phần I. Chọn đáp án (3 điểm)</h2>${mcq(M)}<h2>Phần II. Đúng / Sai (2 điểm)</h2>${d.ds.map((x, a) => `<div><b>Câu ${a + 1}.</b> ${esc(x[0])}</div>${x[1].map((y, b) => `<div>${'abcd'[b]}) ${esc(y[0])} &nbsp; ☐ Đ &nbsp; ☐ S</div>`).join('')}`).join('')}<h2>Phần III. Trả lời ngắn (2 điểm)</h2>${d.sn.map((x, i) => `<div>${i + 1}. ${esc(x[0])} Đáp số: ……………</div>`).join('')}<h2>Phần IV. Tự luận (3 điểm)</h2>${d.tl.map((x, i) => `<div style="margin-bottom:6px"><b>Câu ${i + 1} (1 điểm).</b> ${br(x[0])}</div>`).join('')}`,
+    `Phần I: ${ansMcq(M)}\nPhần II: ${d.ds.map((x, a) => `Câu ${a + 1}: ` + x[1].map((y, b) => 'abcd'[b] + (y[1] ? ' Đ' : ' S')).join('; ')).join('. ')}\nPhần III: ${d.sn.map((x, i) => `${i + 1}) ${num(x[1])}`).join('; ')}\n\nTự luận:\n${d.tl.map((x, i) => `Câu ${i + 1}. ${esc(x[1])}`).join('\n\n')}`];
+}
+const HKIN = [...HKD.map((d, i) => ['d' + i, d.t]), ...HK.map((h, i) => ['c' + i, `Phiếu bài ${h.b}: ${h.t}`])];
+
 // ================= ĐỀ THẬT =================
 const daucau = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c));
 let timDe = '';
@@ -2392,7 +2594,7 @@ function realBind(id) {
 
 // ================= ĐÁNH GIÁ =================
 function streak() { let n = 0, d = today(); if (!S.days.includes(d)) d = addD(d, -1); while (S.days.includes(d)) { n++; d = addD(d, -1); } return n; }
-function predict() { const ts = Object.values(S.tests).filter(x => x.id !== 'dauvao' && x.id !== 'ktlai').sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 3); if (!ts.length) return null; return {v: ts.reduce((a, x) => a + x.sc, 0) / ts.length, n: ts.length}; }
+function predict() { const ts = Object.values(S.tests).filter(x => x.id !== 'dauvao' && x.id !== 'ktlai' && !/^hk\d$/.test(x.id)).sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 3); if (!ts.length) return null; return {v: ts.reduce((a, x) => a + x.sc, 0) / ts.length, n: ts.length}; }
 function report() {
   const w = curWeek(), d7 = [...Array(7)].map((_, i) => addD(today(), -i)).filter(d => S.days.includes(d)).length;
   const done = U.filter(u => status(u.id) === 2).length;
@@ -2419,7 +2621,7 @@ V['danh-gia'] = () => {
 V['danh-gia'].on = () => { $('#cprep').onclick = async () => { try { await navigator.clipboard.writeText(report()); $('#cpm').textContent = 'Đã sao chép. Dán vào Zalo hoặc email.'; } catch (e) { $('#cpm').textContent = 'Trình duyệt chặn sao chép, hãy bôi đen và sao chép tay.'; } }; };
 
 // ================= IN PHIẾU =================
-const PRINT = {kind: 'unit', unit: 'u01', week: 1, test: 'cd1', real: 'r0', ans: true};
+const PRINT = {kind: 'unit', unit: 'u01', week: 1, test: 'cd1', real: 'r0', hk: 'd0', ans: true};
 function paper() {
   const p = S.prof, info = `<div class="info"><span>Họ tên: ${p.ten ? esc(p.ten) : '……………………………'}</span><span>Lớp: ${p.lop ? esc(p.lop) : '………'}</span><span>Trường: ${p.truong ? esc(p.truong) : '……………………'}</span><span>Ngày: ……/……/……</span></div>`;
   const wm = `<div class="wm">${logo(400)}</div>`;
@@ -2435,6 +2637,8 @@ function paper() {
     const x = REAL[+PRINT.real.slice(1)], g = LG(x);
     body = `<h1>${esc(testName(PRINT.real))} — Môn Hóa học (thời gian ${x.min} phút)</h1>${info}<div class="de">${x.h || `<p>In đề từ bản gốc: ${esc(x.url)}</p>`}</div>`;
     ans = g ? g.map(c => `<b class="lgh">${esc(c[0])}</b><div>${esc(c[1])}</div>`).join('') : '';
+  } else if (PRINT.kind === 'hk') {
+    [body, ans] = hkIn(PRINT.hk, info, mcqBlock, ansMcq);
   } else if (PRINT.kind === 'test') {
     const t = buildTest(PRINT.test);
     body = `<h1>${esc(t.t)} — Môn Hóa học (thời gian ${t.min} phút)</h1>${info}<h2>Phần I. Trắc nghiệm</h2>${mcqBlock(t.mcq)}${t.ess.length ? `<h2>Phần II. Tự luận</h2>${t.ess.map((e, i) => `<div style="margin-bottom:6px"><b>Câu ${i + 1} (${String(e.p).replace('.', ',')} điểm).</b> ${br(e.q)}</div>`).join('')}` : ''}`;
@@ -2447,23 +2651,24 @@ function paper() {
 }
 V.in = () => `<h2>In phiếu</h2><p class="mut">Bản in dồn trang để tiết kiệm giấy, logo Mầm Xanh Tri Thức in mờ giữa trang. Tên học sinh lấy từ Hồ sơ; để trống thì in dòng chấm.</p>
   <div class="card"><div class="grid">
-  <div><label class="sm">Loại phiếu</label><select id="pk"><option value="unit">Phiếu học phần</option><option value="week">Phiếu tuần</option><option value="test">Đề của app</option><option value="real">Đề thật</option><option value="tra">Bảng tra cứu</option></select></div>
+  <div><label class="sm">Loại phiếu</label><select id="pk"><option value="unit">Phiếu học phần</option><option value="week">Phiếu tuần</option><option value="test">Đề của app</option><option value="real">Đề thật</option><option value="hk">Học kì 1</option><option value="tra">Bảng tra cứu</option></select></div>
   <div id="pwu"><label class="sm">Học phần</label><select id="pu2">${U.map(u => `<option value="${u.id}">${u.id.slice(1)}. ${esc(u.t)}</option>`).join('')}</select></div>
   <div id="pww"><label class="sm">Tuần</label><select id="pw">${W.filter(w => unitsOfWeek(w.w).length).map(w => `<option value="${w.w}">Tuần ${w.w}: ${esc(w.t)}</option>`).join('')}</select></div>
   <div id="pwt"><label class="sm">Đề</label><select id="pt2">${TESTS.map(t => `<option value="${t}">${esc(testName(t))}</option>`).join('')}</select></div>
+  <div id="pwh"><label class="sm">Học kì 1</label><select id="ph2">${HKIN.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</select></div>
   <div id="pwr"><label class="sm">Đề thật và đề thi thử</label><select id="pr2">${REAL.map((x, i) => `<option value="r${i}">${esc(x.t)} ${x.nam}${x.h ? '' : ' (chỉ in lời giải)'}${LG(x) && x.h ? ' (có lời giải)' : ''}</option>`).join('')}</select></div>
   </div><label class="row sm" style="margin-top:10px"><input type="checkbox" id="pans" style="width:auto;min-height:0"> Kèm đáp án và lời giải ở trang cuối</label>
   <div class="row" style="margin-top:12px"><button id="pgo2">In</button><span class="sm mut" id="pmsg"></span></div>
   <p class="note" style="margin-top:12px">Trong khung xem của Claude, lệnh in có thể bị chặn. Mở app ở địa chỉ GitHub Pages hoặc mở file HTML trên máy để in (Ctrl+P, chọn khổ A4).</p></div>
   <h3 style="margin-top:18px">Xem trước</h3>`;
 V.in.on = () => {
-  $('#pk').value = PRINT.kind; $('#pu2').value = PRINT.unit; $('#pw').value = String(PRINT.week); $('#pt2').value = PRINT.test; $('#pr2').value = PRINT.real; $('#pans').checked = PRINT.ans;
+  $('#pk').value = PRINT.kind; $('#pu2').value = PRINT.unit; $('#pw').value = String(PRINT.week); $('#pt2').value = PRINT.test; $('#pr2').value = PRINT.real; $('#ph2').value = PRINT.hk; $('#pans').checked = PRINT.ans;
   const upd = () => {
-    PRINT.kind = $('#pk').value; PRINT.unit = $('#pu2').value; PRINT.week = +$('#pw').value; PRINT.test = $('#pt2').value; PRINT.real = $('#pr2').value; $('#pwr').hidden = PRINT.kind !== 'real'; PRINT.ans = $('#pans').checked;
+    PRINT.kind = $('#pk').value; PRINT.unit = $('#pu2').value; PRINT.week = +$('#pw').value; PRINT.test = $('#pt2').value; PRINT.real = $('#pr2').value; PRINT.hk = $('#ph2').value; $('#pwh').hidden = PRINT.kind !== 'hk'; $('#pwr').hidden = PRINT.kind !== 'real'; PRINT.ans = $('#pans').checked;
     $('#pwu').hidden = PRINT.kind !== 'unit'; $('#pww').hidden = PRINT.kind !== 'week'; $('#pwt').hidden = PRINT.kind !== 'test';
     $('#print').innerHTML = paper();
   };
-  ['#pk', '#pu2', '#pw', '#pt2', '#pr2', '#pans'].forEach(s => $(s).addEventListener('change', upd));
+  ['#pk', '#pu2', '#pw', '#pt2', '#pr2', '#ph2', '#pans'].forEach(s => $(s).addEventListener('change', upd));
   $('#pgo2').onclick = () => { try { window.print(); } catch (e) { $('#pmsg').textContent = 'Không in được ở đây. Hãy mở bản GitHub Pages để in.'; } };
   upd();
 };
@@ -2525,6 +2730,9 @@ function route() {
   else if (h.startsWith('thi-r') && isReal(h.slice(4))) { html = realView(h.slice(4)); bind = () => realBind(h.slice(4)); nav = REAL[+h.slice(5)].thu ? 'thi' : 'de-that'; }
   else if (h.startsWith('thi-')) { html = testView(h.slice(4)); bind = () => testBind(h.slice(4)); nav = 'thi'; }
   else if (/^va-\d$/.test(h)) { html = vaView(+h.slice(3)); bind = () => vaBind(+h.slice(3)); nav = 'home'; }
+  else if (h === 'hk1-luyen') { html = hkLuyen(null); bind = () => hkLuyenOn(null); nav = 'hk1'; }
+  else if (/^hk1-cd-\d$/.test(h)) { html = hkLuyen(+h.slice(7)); bind = () => hkLuyenOn(+h.slice(7)); nav = 'hk1'; }
+  else if (/^hk1-thi-\d$/.test(h)) { html = hkThi(+h.slice(8) - 1); bind = () => hkThiOn(+h.slice(8) - 1); nav = 'hk1'; }
   else if (V[h]) { html = V[h](); bind = V[h].on; }
   else { html = V.home(); bind = V.home.on; nav = 'home'; }
   $('#nav').innerHTML = NAV.map(n => `<a href="#${n[0]}" class="${n[0] === nav ? 'on' : ''}">${n[1]}</a>`).join('');
